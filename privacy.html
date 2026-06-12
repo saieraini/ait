@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <script>
+    (function() {
+      var t = localStorage.getItem('tp_theme') ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (t === 'dark') document.documentElement.classList.add('dark');
+    })();
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — TechPulse</title>
+  <meta name="description" content="TechPulse privacy policy covering cookies, analytics, advertising, Google AdSense, and your rights as a reader." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://yourdomain.com/privacy.html" />
+
+  <!-- GOOGLE ANALYTICS START -->
+  <!--
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  -->
+  <!-- GOOGLE ANALYTICS END -->
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <link rel="stylesheet" href="/css/custom.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%233b82f6'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='18' font-weight='800' font-family='system-ui'>T</text></svg>" />
+
+  <style>
+    .policy-section { margin-bottom: 2.5rem; }
+    .policy-section h2 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; margin-bottom: 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+    .policy-section p, .policy-section li { font-size: 0.9375rem; line-height: 1.75; color: var(--text-muted); margin-bottom: 0.75rem; }
+    .policy-section ul { padding-left: 1.5rem; list-style: disc; }
+    .policy-section li { margin-bottom: 0.35rem; }
+    .policy-section a { color: var(--accent); text-decoration: underline; }
+    .policy-section strong { color: var(--text-primary); font-weight: 600; }
+  </style>
+</head>
+
+<body class="bg-[var(--bg-base)] text-[var(--text-primary)] min-h-screen">
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="/" class="nav-logo">Tech<span>Pulse</span></a>
+      <div class="flex items-center gap-2">
+        <button data-theme-toggle class="p-2 rounded-lg hover:bg-[var(--bg-base)] transition-all" aria-label="Toggle theme">
+          <svg class="icon-sun w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="icon-moon w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+        <a href="/" class="btn-ghost text-sm">← Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div class="bg-[var(--bg-card)] border-b border-[var(--border)]">
+    <div class="max-w-3xl mx-auto px-4 py-12">
+      <div class="text-xs font-mono uppercase tracking-widest text-blue-500 mb-2">Legal</div>
+      <h1 class="font-display text-3xl md:text-4xl font-bold mb-3">Privacy Policy</h1>
+      <p class="text-[var(--text-muted)]">Last updated: <time id="last-updated"></time></p>
+    </div>
+  </div>
+
+  <main class="max-w-3xl mx-auto px-4 py-12">
+
+    <!-- Table of Contents -->
+    <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5 mb-10">
+      <h2 class="font-display text-sm font-bold uppercase tracking-wider text-[var(--text-muted)] mb-3">Contents</h2>
+      <nav class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-sm">
+        <a href="#introduction"   class="text-blue-500 hover:underline py-1">1. Introduction</a>
+        <a href="#information"    class="text-blue-500 hover:underline py-1">2. Information We Collect</a>
+        <a href="#cookies"        class="text-blue-500 hover:underline py-1">3. Cookies</a>
+        <a href="#analytics"      class="text-blue-500 hover:underline py-1">4. Analytics</a>
+        <a href="#advertising"    class="text-blue-500 hover:underline py-1">5. Advertising (AdSense)</a>
+        <a href="#affiliate"      class="text-blue-500 hover:underline py-1">6. Affiliate Links</a>
+        <a href="#third-parties"  class="text-blue-500 hover:underline py-1">7. Third-Party Services</a>
+        <a href="#data-rights"    class="text-blue-500 hover:underline py-1">8. Your Rights</a>
+        <a href="#children"       class="text-blue-500 hover:underline py-1">9. Children's Privacy</a>
+        <a href="#changes"        class="text-blue-500 hover:underline py-1">10. Policy Changes</a>
+        <a href="#contact"        class="text-blue-500 hover:underline py-1">11. Contact</a>
+      </nav>
+    </div>
+
+    <!-- 1. Introduction -->
+    <div id="introduction" class="policy-section">
+      <h2>1. Introduction</h2>
+      <p>
+        Welcome to TechPulse ("we," "our," or "us"). This Privacy Policy explains how we collect, use, and protect information when you visit <strong>yourdomain.com</strong> (the "Site").
+      </p>
+      <p>
+        By using the Site, you agree to the practices described in this policy. If you do not agree, please discontinue use of the Site.
+      </p>
+      <p>
+        TechPulse is a static website hosted on GitHub Pages. We do not operate a server, database, or any backend infrastructure. We do not create user accounts or store personal information on our own systems.
+      </p>
+    </div>
+
+    <!-- 2. Information We Collect -->
+    <div id="information" class="policy-section">
+      <h2>2. Information We Collect</h2>
+      <p>We collect information in the following ways:</p>
+
+      <p><strong>Information collected automatically:</strong></p>
+      <ul>
+        <li>Pages visited and time spent on each page</li>
+        <li>Referring website (how you arrived at our Site)</li>
+        <li>Browser type and version</li>
+        <li>Operating system</li>
+        <li>Device type (desktop, mobile, tablet)</li>
+        <li>Approximate geographic location (country/city level)</li>
+        <li>IP address (processed by analytics services, not stored by us directly)</li>
+      </ul>
+
+      <p><strong>Information you provide voluntarily:</strong></p>
+      <ul>
+        <li>Email address (if you subscribe to our newsletter — future feature)</li>
+        <li>Any information you submit via contact forms</li>
+      </ul>
+
+      <p>
+        We do <strong>not</strong> collect Social Security numbers, financial information, passwords, or any sensitive personal data through this Site.
+      </p>
+    </div>
+
+    <!-- 3. Cookies -->
+    <div id="cookies" class="policy-section">
+      <h2>3. Cookies &amp; Local Storage</h2>
+      <p>
+        Cookies are small text files stored in your browser. We and our third-party partners use cookies for the following purposes:
+      </p>
+
+      <p><strong>Essential / Functional Cookies (set by TechPulse):</strong></p>
+      <ul>
+        <li><code style="font-family:monospace;font-size:0.85em">tp_theme</code> — Stores your dark/light mode preference (localStorage)</li>
+        <li><code style="font-family:monospace;font-size:0.85em">tp_views_*</code> — Tracks which articles you've viewed for trending calculations (localStorage)</li>
+      </ul>
+      <p>These are strictly functional and contain no personal data. They are never shared with third parties.</p>
+
+      <p><strong>Analytics Cookies (Google Analytics):</strong></p>
+      <ul>
+        <li><code style="font-family:monospace;font-size:0.85em">_ga</code> — Distinguishes users (expires 2 years)</li>
+        <li><code style="font-family:monospace;font-size:0.85em">_ga_*</code> — Maintains session state (expires 2 years)</li>
+        <li><code style="font-family:monospace;font-size:0.85em">_gid</code> — Distinguishes users (expires 24 hours)</li>
+      </ul>
+
+      <p><strong>Advertising Cookies (Google AdSense):</strong></p>
+      <ul>
+        <li>Google AdSense may set cookies to show you personalized advertisements based on your browsing history and interests.</li>
+        <li>These cookies are set by Google, not by TechPulse directly.</li>
+      </ul>
+
+      <p><strong>Managing Cookies:</strong></p>
+      <p>
+        You can control and delete cookies through your browser settings. Note that disabling certain cookies may affect the functionality of the Site or the relevance of advertisements shown to you. Most browsers allow you to:
+      </p>
+      <ul>
+        <li>View which cookies are set</li>
+        <li>Delete all cookies or cookies from specific sites</li>
+        <li>Block third-party cookies</li>
+        <li>Browse in private/incognito mode to prevent cookies being stored</li>
+      </ul>
+      <p>
+        You can also opt out of Google's use of cookies for advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ad Settings</a> or the <a href="http://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">Digital Advertising Alliance opt-out page</a>.
+      </p>
+    </div>
+
+    <!-- 4. Analytics -->
+    <div id="analytics" class="policy-section">
+      <h2>4. Analytics</h2>
+      <p>
+        We use <strong>Google Analytics 4 (GA4)</strong> to understand how visitors interact with our Site. Google Analytics collects anonymized usage data to help us improve our content and user experience.
+      </p>
+      <p>Data collected by Google Analytics includes:</p>
+      <ul>
+        <li>Pages viewed and navigation paths</li>
+        <li>Time spent on the Site</li>
+        <li>Traffic sources (search, direct, social, referral)</li>
+        <li>Device and browser information</li>
+        <li>Approximate geographic location</li>
+      </ul>
+      <p>
+        This data is processed by Google LLC and is subject to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>. We have enabled IP anonymization so your full IP address is never stored.
+      </p>
+      <p>
+        To opt out of Google Analytics tracking across all websites, you can install the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics Opt-out Browser Add-on</a>.
+      </p>
+    </div>
+
+    <!-- 5. Advertising -->
+    <div id="advertising" class="policy-section">
+      <h2>5. Advertising — Google AdSense</h2>
+      <p>
+        TechPulse uses <strong>Google AdSense</strong> to display advertisements. AdSense is a service operated by Google LLC that uses cookies and similar technologies to serve ads based on your prior visits to our Site and other sites on the internet.
+      </p>
+
+      <p><strong>How AdSense works:</strong></p>
+      <ul>
+        <li>Google uses cookies to serve ads based on your previous browsing activity</li>
+        <li>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to websites</li>
+        <li>Google's use of advertising cookies enables it and its partners to serve ads based on your visit to our site and/or other sites on the Internet</li>
+      </ul>
+
+      <p><strong>Your advertising choices:</strong></p>
+      <ul>
+        <li>You may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ad Settings</a></li>
+        <li>You can opt out of a third-party vendor's use of cookies for personalized advertising by visiting <a href="http://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info</a></li>
+        <li>European users can manage consent via <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener noreferrer">Your Online Choices</a></li>
+      </ul>
+
+      <p>
+        Note: Opting out of personalized ads does not mean you will stop seeing ads. You will continue to see ads, but they will not be personalized based on your browsing history.
+      </p>
+
+      <p>
+        For more information about how Google uses data when you visit sites that use Google products, see <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data from sites or apps that use our services</a>.
+      </p>
+    </div>
+
+    <!-- 6. Affiliate Links -->
+    <div id="affiliate" class="policy-section">
+      <h2>6. Affiliate Links Disclosure</h2>
+      <p>
+        In accordance with the <strong>FTC's guidelines</strong>, TechPulse discloses that some articles contain affiliate links. This means we may earn a small commission if you click on a link and make a purchase, at no additional cost to you.
+      </p>
+      <p>
+        <strong>Our commitment to you:</strong> Affiliate relationships never influence our editorial opinions. Products are recommended based on merit alone. We only recommend products we genuinely believe will benefit our readers.
+      </p>
+      <p>
+        Articles containing affiliate links are clearly labeled with a disclosure notice within the article. We participate in affiliate programs including but not limited to:
+      </p>
+      <ul>
+        <li>Amazon Associates</li>
+        <li>Various technology company referral programs</li>
+        <li>Software and SaaS affiliate programs</li>
+      </ul>
+    </div>
+
+    <!-- 7. Third-Party Services -->
+    <div id="third-parties" class="policy-section">
+      <h2>7. Third-Party Services</h2>
+      <p>Our Site may use the following third-party services, each with their own privacy policies:</p>
+      <ul>
+        <li><strong>Google Analytics</strong> — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
+        <li><strong>Google AdSense</strong> — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
+        <li><strong>GitHub Pages</strong> (hosting) — <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
+        <li><strong>Unsplash</strong> (image CDN) — <a href="https://unsplash.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
+        <li><strong>Fonts (Google Fonts)</strong> — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
+      </ul>
+      <p>
+        We are not responsible for the privacy practices of these third-party services. We encourage you to review their individual privacy policies.
+      </p>
+    </div>
+
+    <!-- 8. Your Rights -->
+    <div id="data-rights" class="policy-section">
+      <h2>8. Your Data Rights</h2>
+      <p>
+        Depending on your location, you may have certain rights regarding your personal data:
+      </p>
+
+      <p><strong>For EU/EEA residents (GDPR):</strong></p>
+      <ul>
+        <li><strong>Right to access</strong> — Request a copy of the data we hold about you</li>
+        <li><strong>Right to rectification</strong> — Request correction of inaccurate data</li>
+        <li><strong>Right to erasure</strong> — Request deletion of your data ("right to be forgotten")</li>
+        <li><strong>Right to object</strong> — Object to processing of your data for certain purposes</li>
+        <li><strong>Right to data portability</strong> — Request your data in a portable format</li>
+        <li><strong>Right to withdraw consent</strong> — Withdraw consent for data processing at any time</li>
+      </ul>
+
+      <p><strong>For California residents (CCPA):</strong></p>
+      <ul>
+        <li>The right to know what personal information we collect and how it's used</li>
+        <li>The right to delete personal information we've collected</li>
+        <li>The right to opt out of the sale of personal information (we do not sell personal information)</li>
+        <li>The right to non-discrimination for exercising your CCPA rights</li>
+      </ul>
+
+      <p>
+        To exercise any of these rights, please contact us at <a href="mailto:privacy@yourdomain.com">privacy@yourdomain.com</a>. We will respond within 30 days.
+      </p>
+
+      <p>
+        As TechPulse is a static website with no user accounts or backend database, we hold minimal personal data. Most data is held by our third-party service providers (Google Analytics, Google AdSense), and you can manage your preferences directly with those services.
+      </p>
+    </div>
+
+    <!-- 9. Children -->
+    <div id="children" class="policy-section">
+      <h2>9. Children's Privacy</h2>
+      <p>
+        TechPulse is not directed at children under the age of 13. We do not knowingly collect personal information from children under 13. If you are a parent or guardian and believe your child has provided us with personal information, please contact us and we will delete it promptly.
+      </p>
+      <p>
+        Google AdSense is configured to not serve personalized ads to users under 13 in accordance with COPPA regulations.
+      </p>
+    </div>
+
+    <!-- 10. Changes -->
+    <div id="changes" class="policy-section">
+      <h2>10. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time to reflect changes in our practices or for legal, operational, or regulatory reasons. When we make material changes, we will update the "Last updated" date at the top of this page.
+      </p>
+      <p>
+        We encourage you to review this policy periodically. Continued use of the Site after changes are posted constitutes your acceptance of the updated policy.
+      </p>
+    </div>
+
+    <!-- 11. Contact -->
+    <div id="contact" class="policy-section">
+      <h2>11. Contact Us</h2>
+      <p>If you have any questions, concerns, or requests regarding this Privacy Policy, please contact us:</p>
+      <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-xl p-5 mt-3">
+        <p class="mb-1"><strong>TechPulse</strong></p>
+        <p class="mb-1">Email: <a href="mailto:privacy@yourdomain.com">privacy@yourdomain.com</a></p>
+        <p>Website: <a href="https://yourdomain.com">yourdomain.com</a></p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="max-w-7xl mx-auto px-4 py-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <a href="/" class="nav-logo">Tech<span>Pulse</span></a>
+        <div class="flex gap-4 text-xs text-[var(--text-muted)]">
+          <a href="/about.html"   class="hover:text-[var(--text-primary)] transition-colors">About</a>
+          <a href="/privacy.html" class="hover:text-[var(--text-primary)] transition-colors">Privacy</a>
+          <a href="/"             class="hover:text-[var(--text-primary)] transition-colors">Home</a>
+        </div>
+        <span class="text-xs text-[var(--text-muted)]">© <span id="year"></span> TechPulse</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/theme.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('last-updated').textContent = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  </script>
+</body>
+</html>

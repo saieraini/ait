@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <script>
+    (function() {
+      var t = localStorage.getItem('tp_theme') ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (t === 'dark') document.documentElement.classList.add('dark');
+    })();
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — TechPulse</title>
+  <meta name="description" content="TechPulse is an independent technology publication covering AI, software, gadgets, and the future of computing. Learn about our mission and editorial standards." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://yourdomain.com/about.html" />
+
+  <meta property="og:type"        content="website" />
+  <meta property="og:title"       content="About TechPulse — Independent Tech Journalism" />
+  <meta property="og:description" content="Learn about TechPulse's mission, editorial standards, and commitment to independent technology journalism." />
+  <meta property="og:url"         content="https://yourdomain.com/about.html" />
+
+  <!-- GOOGLE ANALYTICS START -->
+  <!--
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  -->
+  <!-- GOOGLE ANALYTICS END -->
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <link rel="stylesheet" href="/css/custom.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%233b82f6'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='18' font-weight='800' font-family='system-ui'>T</text></svg>" />
+</head>
+
+<body class="bg-[var(--bg-base)] text-[var(--text-primary)] min-h-screen">
+
+  <!-- ADSENSE HEADER -->
+  <div class="w-full bg-[var(--bg-card)] border-b border-[var(--border)] py-1 hidden md:block">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="ad-placeholder ad-placeholder-leaderboard w-full max-w-3xl mx-auto">
+        <span>📢</span><span>ADVERTISEMENT — 728×90 Leaderboard</span>
+      </div>
+    </div>
+  </div>
+  <!-- /ADSENSE HEADER -->
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <a href="/" class="nav-logo">Tech<span>Pulse</span></a>
+      <div class="hidden md:flex items-center gap-1">
+        <a href="/?cat=AI"          class="px-3 py-1.5 rounded-lg text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-base)] transition-all">AI</a>
+        <a href="/?cat=Software"    class="px-3 py-1.5 rounded-lg text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-base)] transition-all">Software</a>
+        <a href="/?cat=Gadgets"     class="px-3 py-1.5 rounded-lg text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-base)] transition-all">Gadgets</a>
+        <a href="/?cat=Reviews"     class="px-3 py-1.5 rounded-lg text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-base)] transition-all">Reviews</a>
+        <a href="/?cat=Tutorials"   class="px-3 py-1.5 rounded-lg text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-base)] transition-all">Tutorials</a>
+        <a href="/?cat=Comparisons" class="px-3 py-1.5 rounded-lg text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-base)] transition-all">Comparisons</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button data-theme-toggle class="p-2 rounded-lg hover:bg-[var(--bg-base)] transition-all" aria-label="Toggle theme">
+          <svg class="icon-sun w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="icon-moon w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-[var(--bg-base)]">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-[var(--border)] bg-[var(--bg-card)]">
+      <div class="px-4 py-3 flex flex-col gap-1">
+        <a href="/?cat=AI"          class="py-2 px-3 rounded-lg text-sm hover:bg-[var(--bg-base)]">AI</a>
+        <a href="/?cat=Software"    class="py-2 px-3 rounded-lg text-sm hover:bg-[var(--bg-base)]">Software</a>
+        <a href="/?cat=Tutorials"   class="py-2 px-3 rounded-lg text-sm hover:bg-[var(--bg-base)]">Tutorials</a>
+        <a href="/?cat=Reviews"     class="py-2 px-3 rounded-lg text-sm hover:bg-[var(--bg-base)]">Reviews</a>
+        <a href="/?cat=Comparisons" class="py-2 px-3 rounded-lg text-sm hover:bg-[var(--bg-base)]">Comparisons</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div class="bg-[var(--bg-card)] border-b border-[var(--border)]">
+    <div class="max-w-4xl mx-auto px-4 py-16 text-center">
+      <div class="text-xs font-mono uppercase tracking-widest text-blue-500 mb-3">About Us</div>
+      <h1 class="font-display text-4xl md:text-5xl font-bold mb-4">
+        Technology journalism<br />for the AI era.
+      </h1>
+      <p class="text-lg text-[var(--text-muted)] max-w-2xl mx-auto leading-relaxed">
+        TechPulse is an independent publication covering artificial intelligence, software, and technology. We write for curious people who want to understand what's actually happening — not just what the press releases say.
+      </p>
+    </div>
+  </div>
+
+  <main class="max-w-4xl mx-auto px-4 py-12">
+
+    <!-- Mission -->
+    <section class="mb-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div>
+          <div class="text-xs font-mono uppercase tracking-widest text-blue-500 mb-2">Our Mission</div>
+          <h2 class="font-display text-2xl font-bold mb-4">Clear signal in a noisy world.</h2>
+          <p class="text-[var(--text-muted)] leading-relaxed mb-4">
+            Technology moves fast. Most coverage either oversimplifies or buries the reader in jargon. TechPulse is built on a single belief: informed people make better decisions.
+          </p>
+          <p class="text-[var(--text-muted)] leading-relaxed">
+            We cover what matters — new AI models, software tools, developer technologies, and the gadgets worth your money — with the depth and honesty that readers deserve.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5 text-center">
+            <div class="font-display text-3xl font-bold text-blue-500 mb-1">5×</div>
+            <div class="text-sm text-[var(--text-muted)]">Articles per week</div>
+          </div>
+          <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5 text-center">
+            <div class="font-display text-3xl font-bold text-violet-500 mb-1">100%</div>
+            <div class="text-sm text-[var(--text-muted)]">Human reviewed</div>
+          </div>
+          <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5 text-center">
+            <div class="font-display text-3xl font-bold text-emerald-500 mb-1">0</div>
+            <div class="text-sm text-[var(--text-muted)]">Sponsored rankings</div>
+          </div>
+          <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5 text-center">
+            <div class="font-display text-3xl font-bold text-amber-500 mb-1">∞</div>
+            <div class="text-sm text-[var(--text-muted)]">Free to read</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What We Cover -->
+    <section class="mb-14">
+      <div class="text-xs font-mono uppercase tracking-widest text-blue-500 mb-2">Coverage Areas</div>
+      <h2 class="font-display text-2xl font-bold mb-8">What we cover.</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+        <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5 flex gap-4">
+          <div class="text-2xl flex-shrink-0">🤖</div>
+          <div>
+            <h3 class="font-display font-bold mb-1">Artificial Intelligence</h3>
+            <p class="text-sm text-[var(--text-muted)] leading-relaxed">Model reviews, benchmark analyses, practical AI tool guides, and coverage of the AI industry's most important developments.</p>
+          </div>
+        </div>
+
+        <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5 flex gap-4">
+          <div class="text-2xl flex-shrink-0">💻</div>
+          <div>
+            <h3 class="font-display font-bold mb-1">Software</h3>
+            <p class="text-sm text-[var(--text-muted)] leading-relaxed">In-depth software reviews, developer tools, productivity apps, and honest takes on the software that shapes how we work.</p>
+          </div>
+        </div>
+
+        <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5 flex gap-4">
+          <div class="text-2xl flex-shrink-0">📱</div>
+          <div>
+            <h3 class="font-display font-bold mb-1">Gadgets & Hardware</h3>
+            <p class="text-sm text-[var(--text-muted)] leading-relaxed">Thorough hardware reviews with real-world testing. We tell you what's worth buying and what to skip — without manufacturer influence.</p>
+          </div>
+        </div>
+
+        <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5 flex gap-4">
+          <div class="text-2xl flex-shrink-0">📚</div>
+          <div>
+            <h3 class="font-display font-bold mb-1">Tutorials</h3>
+            <p class="text-sm text-[var(--text-muted)] leading-relaxed">Step-by-step guides for developers, power users, and curious learners. We write the tutorials we wish existed when we were learning.</p>
+          </div>
+        </div>
+
+        <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5 flex gap-4">
+          <div class="text-2xl flex-shrink-0">⚖️</div>
+          <div>
+            <h3 class="font-display font-bold mb-1">Comparisons</h3>
+            <p class="text-sm text-[var(--text-muted)] leading-relaxed">Head-to-head comparisons of competing products, services, and tools. Data-driven analysis to help you make the right choice.</p>
+          </div>
+        </div>
+
+        <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5 flex gap-4">
+          <div class="text-2xl flex-shrink-0">📰</div>
+          <div>
+            <h3 class="font-display font-bold mb-1">Tech News</h3>
+            <p class="text-sm text-[var(--text-muted)] leading-relaxed">Fast, accurate coverage of breaking technology news — with context and analysis, not just headlines.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Editorial Standards -->
+    <section class="mb-14">
+      <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-8">
+        <div class="text-xs font-mono uppercase tracking-widest text-blue-500 mb-2">Editorial Standards</div>
+        <h2 class="font-display text-2xl font-bold mb-6">How we work.</h2>
+
+        <div class="space-y-6">
+          <div class="flex gap-4">
+            <div class="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-950/60 flex items-center justify-center text-blue-600 flex-shrink-0 font-display font-bold text-sm">1</div>
+            <div>
+              <h3 class="font-display font-bold mb-1">Human editorial control</h3>
+              <p class="text-sm text-[var(--text-muted)] leading-relaxed">Every article published on TechPulse is reviewed, edited, and approved by a human editor before publication. We use AI as a writing aid, but every article reflects human judgment and expertise.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4">
+            <div class="w-8 h-8 rounded-full bg-violet-100 dark:bg-violet-950/60 flex items-center justify-center text-violet-600 flex-shrink-0 font-display font-bold text-sm">2</div>
+            <div>
+              <h3 class="font-display font-bold mb-1">No pay-to-play</h3>
+              <p class="text-sm text-[var(--text-muted)] leading-relaxed">Companies cannot pay to improve their ranking in our reviews or comparisons. Our recommendations are based solely on merit. Advertising relationships are always clearly disclosed.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4">
+            <div class="w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-950/60 flex items-center justify-center text-emerald-600 flex-shrink-0 font-display font-bold text-sm">3</div>
+            <div>
+              <h3 class="font-display font-bold mb-1">Affiliate disclosure</h3>
+              <p class="text-sm text-[var(--text-muted)] leading-relaxed">Some articles contain affiliate links. When you purchase through these links, we may earn a commission at no additional cost to you. Affiliate relationships never influence our editorial opinions.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4">
+            <div class="w-8 h-8 rounded-full bg-amber-100 dark:bg-amber-950/60 flex items-center justify-center text-amber-600 flex-shrink-0 font-display font-bold text-sm">4</div>
+            <div>
+              <h3 class="font-display font-bold mb-1">Corrections policy</h3>
+              <p class="text-sm text-[var(--text-muted)] leading-relaxed">When we make factual errors, we correct them promptly and transparently. Corrections are noted at the top of the affected article with the date of correction.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4">
+            <div class="w-8 h-8 rounded-full bg-rose-100 dark:bg-rose-950/60 flex items-center justify-center text-rose-600 flex-shrink-0 font-display font-bold text-sm">5</div>
+            <div>
+              <h3 class="font-display font-bold mb-1">Independence</h3>
+              <p class="text-sm text-[var(--text-muted)] leading-relaxed">TechPulse operates independently. Our editorial team is not influenced by investors, advertisers, or technology companies. We write what we believe, not what we're paid to say.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technology -->
+    <section class="mb-14">
+      <div class="text-xs font-mono uppercase tracking-widest text-blue-500 mb-2">Under the Hood</div>
+      <h2 class="font-display text-2xl font-bold mb-4">Built for the open web.</h2>
+      <p class="text-[var(--text-muted)] leading-relaxed mb-6">
+        TechPulse is built entirely with open web technologies — HTML, CSS, and JavaScript — and hosted on GitHub Pages at zero cost. No databases, no servers, no paywalls. Fast, accessible, and free to read.
+      </p>
+      <div class="flex flex-wrap gap-2">
+        <span class="px-3 py-1.5 bg-[var(--bg-card)] border border-[var(--border)] rounded-full text-sm font-mono">HTML5</span>
+        <span class="px-3 py-1.5 bg-[var(--bg-card)] border border-[var(--border)] rounded-full text-sm font-mono">Tailwind CSS</span>
+        <span class="px-3 py-1.5 bg-[var(--bg-card)] border border-[var(--border)] rounded-full text-sm font-mono">Vanilla JS</span>
+        <span class="px-3 py-1.5 bg-[var(--bg-card)] border border-[var(--border)] rounded-full text-sm font-mono">Markdown</span>
+        <span class="px-3 py-1.5 bg-[var(--bg-card)] border border-[var(--border)] rounded-full text-sm font-mono">GitHub Pages</span>
+        <span class="px-3 py-1.5 bg-[var(--bg-card)] border border-[var(--border)] rounded-full text-sm font-mono">Marked.js</span>
+        <span class="px-3 py-1.5 bg-[var(--bg-card)] border border-[var(--border)] rounded-full text-sm font-mono">Chart.js</span>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="mb-8">
+      <div class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-2xl p-8 text-white text-center">
+        <h2 class="font-display text-2xl font-bold mb-3">Get in touch.</h2>
+        <p class="text-blue-100 mb-6 leading-relaxed max-w-lg mx-auto">
+          Have a tip, correction, or partnership inquiry? We'd love to hear from you.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <a href="mailto:hello@yourdomain.com" class="btn-primary bg-white text-blue-700 hover:bg-blue-50">
+            ✉️ Email Us
+          </a>
+          <a href="/" class="btn-ghost border-white/30 text-white hover:border-white hover:bg-white/10">
+            ← Back to Articles
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="max-w-7xl mx-auto px-4 py-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-6">
+        <div class="col-span-2 md:col-span-1">
+          <a href="/" class="nav-logo block mb-2">Tech<span>Pulse</span></a>
+          <p class="text-xs text-[var(--text-muted)]">Independent technology journalism.</p>
+        </div>
+        <div>
+          <h4 class="font-display text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] mb-3">Topics</h4>
+          <ul class="space-y-1.5 text-xs">
+            <li><a href="/?cat=AI"       class="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors">AI</a></li>
+            <li><a href="/?cat=Software" class="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors">Software</a></li>
+            <li><a href="/?cat=Reviews"  class="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors">Reviews</a></li>
+            <li><a href="/?cat=Gadgets"  class="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors">Gadgets</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-display text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] mb-3">Publication</h4>
+          <ul class="space-y-1.5 text-xs">
+            <li><a href="/about.html"   class="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors">About</a></li>
+            <li><a href="/privacy.html" class="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors">Privacy Policy</a></li>
+            <li><a href="/privacy.html#affiliate" class="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors">Affiliate Disclosure</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-display text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] mb-3">Contact</h4>
+          <ul class="space-y-1.5 text-xs">
+            <li><a href="mailto:hello@yourdomain.com" class="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors">hello@yourdomain.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <!-- ADSENSE FOOTER -->
+      <div class="ad-placeholder ad-placeholder-leaderboard w-full max-w-3xl mx-auto mb-4">
+        <span>📢</span><span>FOOTER AD — 728×90</span>
+      </div>
+      <!-- /ADSENSE FOOTER -->
+      <div class="border-t border-[var(--border)] pt-4 text-center text-xs text-[var(--text-muted)]">
+        © <span id="year"></span> TechPulse. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <button id="scroll-top" aria-label="Scroll to top">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
+  </button>
+
+  <script src="/js/theme.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+    const scrollTopBtn = document.getElementById('scroll-top');
+    window.addEventListener('scroll', () => scrollTopBtn.classList.toggle('visible', window.scrollY > 400));
+    scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  </script>
+</body>
+</html>

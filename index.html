@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <!-- ═══════════════════════════════════════════════════
+       THEME FLASH PREVENTION — Must be first in <head>
+  ════════════════════════════════════════════════════ -->
+  <script>
+    (function() {
+      var t = localStorage.getItem('tp_theme') ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (t === 'dark') document.documentElement.classList.add('dark');
+    })();
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ═══════════════════════════════════════════════════
+       PRIMARY SEO META TAGS
+  ════════════════════════════════════════════════════ -->
+  <title>TechPulse — AI, Software & Technology News</title>
+  <meta name="description" content="TechPulse is your source for in-depth AI coverage, software reviews, tech tutorials, and buying guides. Stay ahead of the curve." />
+  <meta name="keywords" content="AI news, artificial intelligence, software reviews, tech tutorials, gadgets, technology" />
+  <meta name="author" content="TechPulse" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://yourdomain.com/" />
+
+  <!-- ═══════════════════════════════════════════════════
+       OPEN GRAPH
+  ════════════════════════════════════════════════════ -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="TechPulse" />
+  <meta property="og:title"       content="TechPulse — AI, Software & Technology News" />
+  <meta property="og:description" content="In-depth AI coverage, software reviews, tech tutorials, and buying guides." />
+  <meta property="og:image"       content="https://yourdomain.com/images/og-default.jpg" />
+  <meta property="og:url"         content="https://yourdomain.com/" />
+
+  <!-- ═══════════════════════════════════════════════════
+       TWITTER CARDS
+  ════════════════════════════════════════════════════ -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:site"        content="@techpulse" />
+  <meta name="twitter:title"       content="TechPulse — AI, Software & Technology News" />
+  <meta name="twitter:description" content="In-depth AI coverage, software reviews, tech tutorials, and buying guides." />
+  <meta name="twitter:image"       content="https://yourdomain.com/images/og-default.jpg" />
+
+  <!-- ═══════════════════════════════════════════════════
+       SCHEMA.ORG — WebSite + Sitelinks SearchBox
+  ════════════════════════════════════════════════════ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "TechPulse",
+    "url": "https://yourdomain.com/",
+    "description": "AI, Software & Technology News",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://yourdomain.com/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  <!-- ═══════════════════════════════════════════════════
+       GOOGLE ANALYTICS — Replace G-XXXXXXXXXX with your ID
+  ════════════════════════════════════════════════════ -->
+  <!-- GOOGLE ANALYTICS START -->
+  <!--
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  -->
+  <!-- GOOGLE ANALYTICS END -->
+
+  <!-- ═══════════════════════════════════════════════════
+       STYLESHEETS
+  ════════════════════════════════════════════════════ -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            accent: '#3b82f6'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="/css/custom.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%233b82f6'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='18' font-weight='800' font-family='system-ui'>T</text></svg>" />
+</head>
+
+<body class="bg-[var(--bg-base)] text-[var(--text-primary)] min-h-screen">
+
+  <!-- ═══════════════════════════════════════════════════
+       ADSENSE HEADER LEADERBOARD
+  ════════════════════════════════════════════════════ -->
+  <!-- ADSENSE HEADER -->
+  <div class="w-full bg-[var(--bg-card)] border-b border-[var(--border)] py-1 hidden md:block">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="ad-placeholder ad-placeholder-leaderboard w-full max-w-3xl mx-auto">
+        <span>📢</span>
+        <span>ADVERTISEMENT — 728×90 Leaderboard</span>
+        <span class="text-xs opacity-60">Replace with Google AdSense code</span>
+      </div>
+    </div>
+  </div>
+  <!-- /ADSENSE HEADER -->
+
+  <!-- ═══════════════════════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════════════════════════ -->
+  <nav class="navbar">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+
+      <!-- Logo -->
+      <a href="/" class="nav-logo flex-shrink-0">
+        Tech<span>Pulse</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div class="hidden md:flex items-center gap-1">
+        <a href="/?cat=AI"          class="nav-link px-3 py-1.5 rounded-lg text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-base)] transition-all">AI</a>
+        <a href="/?cat=Software"    class="nav-link px-3 py-1.5 rounded-lg text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-base)] transition-all">Software</a>
+        <a href="/?cat=Gadgets"     class="nav-link px-3 py-1.5 rounded-lg text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-base)] transition-all">Gadgets</a>
+        <a href="/?cat=Reviews"     class="nav-link px-3 py-1.5 rounded-lg text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-base)] transition-all">Reviews</a>
+        <a href="/?cat=Tutorials"   class="nav-link px-3 py-1.5 rounded-lg text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-base)] transition-all">Tutorials</a>
+        <a href="/?cat=Comparisons" class="nav-link px-3 py-1.5 rounded-lg text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-base)] transition-all">Comparisons</a>
+      </div>
+
+      <!-- Right controls -->
+      <div class="flex items-center gap-2">
+        <!-- Search toggle (mobile) -->
+        <button id="mobile-search-btn" class="md:hidden p-2 rounded-lg hover:bg-[var(--bg-base)] transition-all" aria-label="Search">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+
+        <!-- Theme toggle -->
+        <button data-theme-toggle class="p-2 rounded-lg hover:bg-[var(--bg-base)] transition-all" aria-label="Toggle theme">
+          <svg class="icon-sun w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="icon-moon w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+
+        <!-- Mobile menu toggle -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-[var(--bg-base)] transition-all" aria-label="Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-[var(--border)] bg-[var(--bg-card)]">
+      <div class="px-4 py-3 flex flex-col gap-1">
+        <a href="/?cat=AI"          class="py-2 px-3 rounded-lg text-sm hover:bg-[var(--bg-base)] transition-all">AI</a>
+        <a href="/?cat=Software"    class="py-2 px-3 rounded-lg text-sm hover:bg-[var(--bg-base)] transition-all">Software</a>
+        <a href="/?cat=Gadgets"     class="py-2 px-3 rounded-lg text-sm hover:bg-[var(--bg-base)] transition-all">Gadgets</a>
+        <a href="/?cat=Reviews"     class="py-2 px-3 rounded-lg text-sm hover:bg-[var(--bg-base)] transition-all">Reviews</a>
+        <a href="/?cat=Tutorials"   class="py-2 px-3 rounded-lg text-sm hover:bg-[var(--bg-base)] transition-all">Tutorials</a>
+        <a href="/?cat=Comparisons" class="py-2 px-3 rounded-lg text-sm hover:bg-[var(--bg-base)] transition-all">Comparisons</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════
+       MAIN CONTENT
+  ════════════════════════════════════════════════════ -->
+  <main class="max-w-7xl mx-auto px-4 py-8">
+
+    <!-- ── Search Bar ──────────────────────────────────── -->
+    <div class="relative mb-8" id="search-container">
+      <div class="relative">
+        <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[var(--text-muted)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Search articles, topics, tutorials…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <div id="search-loading" class="absolute right-3 top-1/2 -translate-y-1/2 hidden">
+          <svg class="w-4 h-4 text-[var(--text-muted)] animate-spin" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Search Results Dropdown -->
+      <div id="search-results" class="search-results-dropdown hidden"></div>
+    </div>
+
+    <!-- ── Hero + Trending (two-col on desktop) ────────── -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+
+      <!-- Featured Article (2/3 width) -->
+      <div class="lg:col-span-2">
+        <div id="hero-section">
+          <!-- Skeleton -->
+          <div class="hero-card bg-[var(--bg-card)] border border-[var(--border)]" style="min-height:480px">
+            <div class="skeleton w-full h-full absolute inset-0"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trending Sidebar (1/3 width) -->
+      <div class="lg:col-span-1">
+        <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5 h-full">
+          <h2 class="font-display text-base font-800 uppercase tracking-widest text-[var(--text-muted)] mb-4 text-xs">
+            🔥 Trending Now
+          </h2>
+          <div id="trending-list">
+            <!-- Skeleton rows -->
+            <div class="py-3 border-b border-[var(--border)] flex gap-3">
+              <div class="skeleton h-8 w-6 rounded"></div>
+              <div class="flex-1 space-y-2"><div class="skeleton h-3 w-full rounded"></div><div class="skeleton h-3 w-3/4 rounded"></div></div>
+            </div>
+            <div class="py-3 border-b border-[var(--border)] flex gap-3">
+              <div class="skeleton h-8 w-6 rounded"></div>
+              <div class="flex-1 space-y-2"><div class="skeleton h-3 w-full rounded"></div><div class="skeleton h-3 w-2/3 rounded"></div></div>
+            </div>
+            <div class="py-3 border-b border-[var(--border)] flex gap-3">
+              <div class="skeleton h-8 w-6 rounded"></div>
+              <div class="flex-1 space-y-2"><div class="skeleton h-3 w-5/6 rounded"></div><div class="skeleton h-3 w-1/2 rounded"></div></div>
+            </div>
+          </div>
+
+          <!-- ADSENSE SIDEBAR -->
+          <div class="mt-5">
+            <!-- ADSENSE SIDEBAR -->
+            <div class="ad-placeholder ad-placeholder-rectangle w-full">
+              <span>📢</span>
+              <span>SIDEBAR AD — 300×250</span>
+              <span class="text-xs opacity-60">Replace with AdSense code</span>
+            </div>
+            <!-- /ADSENSE SIDEBAR -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Category Filter ─────────────────────────────── -->
+    <div class="mb-6">
+      <div id="category-filters" class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+        <!-- Populated by JS -->
+        <div class="skeleton h-8 w-16 rounded-full flex-shrink-0"></div>
+        <div class="skeleton h-8 w-20 rounded-full flex-shrink-0"></div>
+        <div class="skeleton h-8 w-24 rounded-full flex-shrink-0"></div>
+        <div class="skeleton h-8 w-16 rounded-full flex-shrink-0"></div>
+      </div>
+    </div>
+
+    <!-- ── Articles Grid + Sidebar ─────────────────────── -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+      <!-- Articles Grid (main) -->
+      <div class="lg:col-span-2">
+
+        <!-- Section header -->
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="font-display text-xl font-bold" id="section-title">Latest Articles</h2>
+          <span id="article-count" class="text-sm text-[var(--text-muted)]"></span>
+        </div>
+
+        <!-- ADSENSE CONTENT (homepage mid) -->
+        <!-- ADSENSE CONTENT -->
+        <div class="ad-placeholder ad-placeholder-mid w-full mb-6">
+          <span>📢</span>
+          <span>CONTENT AD — 728×90 or Responsive</span>
+          <span class="text-xs opacity-60">Replace with AdSense code</span>
+        </div>
+        <!-- /ADSENSE CONTENT -->
+
+        <!-- Article Cards Grid -->
+        <div id="articles-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5 stagger-children">
+          <!-- Skeleton cards -->
+          <div class="article-card animate-fade-in-up opacity-0">
+            <div class="skeleton w-full" style="aspect-ratio:16/9"></div>
+            <div class="p-4 space-y-3">
+              <div class="skeleton h-3 w-16 rounded-full"></div>
+              <div class="skeleton h-4 w-full rounded"></div>
+              <div class="skeleton h-4 w-5/6 rounded"></div>
+              <div class="skeleton h-3 w-3/4 rounded"></div>
+              <div class="skeleton h-3 w-24 rounded"></div>
+            </div>
+          </div>
+          <div class="article-card animate-fade-in-up opacity-0">
+            <div class="skeleton w-full" style="aspect-ratio:16/9"></div>
+            <div class="p-4 space-y-3">
+              <div class="skeleton h-3 w-20 rounded-full"></div>
+              <div class="skeleton h-4 w-full rounded"></div>
+              <div class="skeleton h-4 w-4/5 rounded"></div>
+              <div class="skeleton h-3 w-2/3 rounded"></div>
+              <div class="skeleton h-3 w-20 rounded"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- No results message -->
+        <div id="no-results" class="hidden text-center py-16">
+          <div class="text-4xl mb-3">🔍</div>
+          <h3 class="font-display text-lg font-bold mb-2">No articles found</h3>
+          <p class="text-[var(--text-muted)] text-sm">Try a different search term or category.</p>
+        </div>
+
+        <!-- Load more -->
+        <div class="mt-8 text-center" id="load-more-container" style="display:none">
+          <button id="load-more-btn" class="btn-ghost">
+            Load More Articles
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Sidebar -->
+      <div class="lg:col-span-1 space-y-6">
+
+        <!-- About widget -->
+        <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5">
+          <h3 class="font-display text-sm font-bold uppercase tracking-widest text-[var(--text-muted)] mb-3">About TechPulse</h3>
+          <p class="text-sm text-[var(--text-muted)] leading-relaxed">
+            Independent coverage of AI, software, and technology. No sponsored rankings. No algorithmic feeds. Just honest analysis.
+          </p>
+          <a href="/about.html" class="btn-ghost mt-4 text-sm w-full justify-center">Learn More</a>
+        </div>
+
+        <!-- Categories widget -->
+        <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5">
+          <h3 class="font-display text-sm font-bold uppercase tracking-widest text-[var(--text-muted)] mb-3">Browse Topics</h3>
+          <div id="sidebar-categories" class="space-y-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- ADSENSE SIDEBAR (second) -->
+        <!-- ADSENSE SIDEBAR -->
+        <div class="ad-placeholder ad-placeholder-rectangle w-full">
+          <span>📢</span>
+          <span>SIDEBAR AD — 300×600</span>
+          <span class="text-xs opacity-60">Replace with AdSense code</span>
+        </div>
+        <!-- /ADSENSE SIDEBAR -->
+
+      </div>
+    </div>
+
+    <!-- ── Newsletter Section ──────────────────────────── -->
+    <div class="newsletter-section mt-12 p-8 md:p-12">
+      <div class="max-w-xl">
+        <div class="text-xs font-mono uppercase tracking-widest text-blue-300 mb-2">📬 Newsletter</div>
+        <h2 class="font-display text-2xl md:text-3xl font-bold text-white mb-3">
+          Stay ahead of the curve.
+        </h2>
+        <p class="text-blue-100 text-sm mb-6 leading-relaxed">
+          Get the week's top AI and tech stories delivered to your inbox. No spam, no fluff — just signal.
+        </p>
+        <!-- Future integration: Replace with real newsletter provider (Mailchimp, ConvertKit, etc.) -->
+        <div class="flex gap-2 flex-col sm:flex-row max-w-md">
+          <input
+            type="email"
+            placeholder="your@email.com"
+            class="flex-1 px-4 py-2.5 rounded-lg bg-white/10 border border-white/20 text-white placeholder-blue-200 text-sm outline-none focus:border-white focus:bg-white/15 transition-all"
+          />
+          <button class="px-5 py-2.5 bg-white text-blue-700 font-semibold text-sm rounded-lg hover:bg-blue-50 transition-all flex-shrink-0">
+            Subscribe
+          </button>
+        </div>
+        <p class="text-blue-300 text-xs mt-3">Newsletter coming soon. No spam, ever.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="max-w-7xl mx-auto px-4 py-10">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+        <!-- Brand -->
+        <div class="col-span-2 md:col-span-1">
+          <a href="/" class="nav-logo block mb-3">Tech<span>Pulse</span></a>
+          <p class="text-sm text-[var(--text-muted)] leading-relaxed">
+            Independent technology journalism for the AI era.
+          </p>
+        </div>
+        <!-- Topics -->
+        <div>
+          <h4 class="font-display text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] mb-3">Topics</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/?cat=AI" class="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors">Artificial Intelligence</a></li>
+            <li><a href="/?cat=Software" class="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors">Software</a></li>
+            <li><a href="/?cat=Gadgets" class="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors">Gadgets</a></li>
+            <li><a href="/?cat=Reviews" class="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors">Reviews</a></li>
+          </ul>
+        </div>
+        <!-- More Topics -->
+        <div>
+          <h4 class="font-display text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] mb-3">More</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/?cat=Tutorials" class="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors">Tutorials</a></li>
+            <li><a href="/?cat=Comparisons" class="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors">Comparisons</a></li>
+            <li><a href="/?cat=News" class="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors">News</a></li>
+            <li><a href="/about.html" class="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors">About</a></li>
+          </ul>
+        </div>
+        <!-- Legal -->
+        <div>
+          <h4 class="font-display text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] mb-3">Legal</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/privacy.html" class="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors">Privacy Policy</a></li>
+            <li><a href="/privacy.html#cookies" class="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors">Cookie Policy</a></li>
+            <li><a href="/privacy.html#affiliate" class="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors">Affiliate Disclosure</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ADSENSE FOOTER -->
+      <!-- ADSENSE FOOTER -->
+      <div class="ad-placeholder ad-placeholder-leaderboard w-full max-w-3xl mx-auto mb-6">
+        <span>📢</span>
+        <span>FOOTER AD — 728×90</span>
+        <span class="text-xs opacity-60">Replace with AdSense code</span>
+      </div>
+      <!-- /ADSENSE FOOTER -->
+
+      <div class="border-t border-[var(--border)] pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
+        <span>© <span id="year"></span> TechPulse. All rights reserved.</span>
+        <span>Built with ❤️ and deployed on GitHub Pages.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to top -->
+  <button id="scroll-top" aria-label="Scroll to top">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
+  </button>
+
+  <!-- ═══════════════════════════════════════════════════
+       SCRIPTS
+  ════════════════════════════════════════════════════ -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script>
+    // Auto-detect base path for GitHub Pages subdir deployments
+    window.TP_BASE = (function() {
+      var path = window.location.pathname;
+      var parts = path.split('/');
+      // If index.html is in a subdir, detect it
+      if (parts.length > 2 && parts[parts.length-1] === '') parts.pop();
+      if (parts[parts.length-1].endsWith('.html')) parts.pop();
+      return parts.join('/').replace(/\/$/, '');
+    })();
+    function tpUrl(path) { return window.TP_BASE + path; }
+  </script>
+  <script src="/js/articles.js"></script>
+  <script src="/js/search.js"></script>
+  <script src="/js/theme.js"></script>
+
+  <script>
+  // ─────────────────────────────────────────────────────
+  // Homepage Controller
+  // ─────────────────────────────────────────────────────
+  (async function() {
+
+    // ── State ──────────────────────────────────────────
+    let allArticles = [];
+    let activeCategory = 'All';
+    let currentPage = 0;
+    const PAGE_SIZE = 8;
+
+    // ── Init ───────────────────────────────────────────
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Check for URL category param
+    const urlParams = new URLSearchParams(window.location.search);
+    const urlCat = urlParams.get('cat');
+    const urlQuery = urlParams.get('q');
+    if (urlCat) activeCategory = urlCat;
+
+    // ── Load articles ──────────────────────────────────
+    allArticles = await ArticleEngine.getPublishedArticles();
+    SearchEngine.buildIndex(allArticles);
+
+    // ── Render sections ────────────────────────────────
+    await renderHero();
+    await renderTrending();
+    renderCategoryFilters();
+    renderSidebarCategories();
+
+    // If URL had a search query, pre-fill
+    if (urlQuery) {
+      document.getElementById('search-input').value = urlQuery;
+      const results = SearchEngine.search(urlQuery);
+      renderArticlesGrid(results);
+      document.getElementById('section-title').textContent = `Results for "${urlQuery}"`;
+    } else {
+      renderArticlesGrid(getFilteredArticles());
+    }
+
+    // ── Hero ───────────────────────────────────────────
+    async function renderHero() {
+      const featured = await ArticleEngine.getFeaturedArticle();
+      if (!featured) return;
+
+      const heroEl = document.getElementById('hero-section');
+      heroEl.innerHTML = `
+        <a href="/article.html?slug=${featured.slug}" class="hero-card block group">
+          <img
+            src="${featured.featuredImage || 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&q=70'}"
+            alt="${ArticleEngine.escapeHtml(featured.title)}"
+            loading="eager"
+          />
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="category-badge ${ArticleEngine.categoryColor(featured.category)}">${featured.category}</span>
+              <span class="text-white/70 text-xs font-mono">⭐ Featured</span>
+            </div>
+            <h1 class="font-display text-white text-2xl md:text-3xl font-bold leading-tight mb-3 group-hover:text-blue-300 transition-colors">
+              ${ArticleEngine.escapeHtml(featured.title)}
+            </h1>
+            <p class="text-white/80 text-sm leading-relaxed mb-4 max-w-lg line-clamp-2">
+              ${ArticleEngine.escapeHtml(featured.description || '')}
+            </p>
+            <div class="flex items-center gap-4 text-white/60 text-xs">
+              <span>${ArticleEngine.formatDate(featured.date)}</span>
+              <span>•</span>
+              <span>${featured.readingTime || ArticleEngine.calcReadingTime('')} min read</span>
+              <span class="ml-auto btn-primary text-sm">Read Article →</span>
+            </div>
+          </div>
+        </a>
+      `;
+    }
+
+    // ── Trending ───────────────────────────────────────
+    async function renderTrending() {
+      const trending = await ArticleEngine.getTrendingArticles(5);
+      const el = document.getElementById('trending-list');
+      if (!trending.length) { el.innerHTML = '<p class="text-sm text-[var(--text-muted)]">No trending articles yet.</p>'; return; }
+
+      el.innerHTML = trending.map((a, i) => `
+        <a href="/article.html?slug=${a.slug}" class="trending-item">
+          <span class="trending-num">${String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <div class="trending-title">${ArticleEngine.escapeHtml(a.title)}</div>
+            <div class="text-xs text-[var(--text-muted)] mt-1 flex items-center gap-2">
+              <span class="category-badge ${ArticleEngine.categoryColor(a.category)} text-xs" style="font-size:0.6rem;padding:0.1rem 0.4rem">${a.category}</span>
+              <span>${(a.views || 0).toLocaleString()} views</span>
+            </div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    // ── Category Filters ───────────────────────────────
+    function renderCategoryFilters() {
+      const cats = ['All', 'AI', 'Software', 'Gadgets', 'Reviews', 'Comparisons', 'Tutorials', 'News'];
+      const el = document.getElementById('category-filters');
+      el.innerHTML = cats.map(cat => `
+        <button
+          class="category-pill flex-shrink-0 ${cat === activeCategory ? 'active' : ''}"
+          data-cat="${cat}"
+        >${cat}</button>
+      `).join('');
+
+      el.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cat]');
+        if (!btn) return;
+        activeCategory = btn.dataset.cat;
+        currentPage = 0;
+
+        // Update active state
+        el.querySelectorAll('.category-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        // Clear search
+        document.getElementById('search-input').value = '';
+        document.getElementById('search-results').classList.add('hidden');
+
+        // Update section title
+        document.getElementById('section-title').textContent =
+          activeCategory === 'All' ? 'Latest Articles' : activeCategory;
+
+        renderArticlesGrid(getFilteredArticles());
+      });
+    }
+
+    // ── Sidebar Categories ─────────────────────────────
+    function renderSidebarCategories() {
+      const cats = ['AI', 'Software', 'Gadgets', 'Reviews', 'Comparisons', 'Tutorials', 'News'];
+      const icons = { AI:'🤖', Software:'💻', Gadgets:'📱', Reviews:'⭐', Comparisons:'⚖️', Tutorials:'📚', News:'📰' };
+      const el = document.getElementById('sidebar-categories');
+      el.innerHTML = cats.map(cat => {
+        const count = allArticles.filter(a => a.category === cat).length;
+        return `
+          <a href="/?cat=${cat}" class="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-[var(--bg-base)] transition-all text-sm group">
+            <span class="flex items-center gap-2 text-[var(--text-muted)] group-hover:text-[var(--text-primary)]">
+              ${icons[cat] || '📄'} ${cat}
+            </span>
+            <span class="text-xs bg-[var(--bg-base)] text-[var(--text-muted)] px-2 py-0.5 rounded-full">${count}</span>
+          </a>
+        `;
+      }).join('');
+    }
+
+    // ── Article Grid ───────────────────────────────────
+    function getFilteredArticles() {
+      if (activeCategory === 'All') return allArticles;
+      return allArticles.filter(a => a.category === activeCategory);
+    }
+
+    function renderArticlesGrid(articles) {
+      const grid = document.getElementById('articles-grid');
+      const noResults = document.getElementById('no-results');
+      const countEl = document.getElementById('article-count');
+      const loadMoreContainer = document.getElementById('load-more-container');
+
+      const slice = articles.slice(0, PAGE_SIZE * (currentPage + 1));
+      const hasMore = articles.length > slice.length;
+
+      countEl.textContent = `${articles.length} article${articles.length !== 1 ? 's' : ''}`;
+
+      if (!articles.length) {
+        grid.innerHTML = '';
+        noResults.classList.remove('hidden');
+        loadMoreContainer.style.display = 'none';
+        return;
+      }
+
+      noResults.classList.add('hidden');
+      grid.innerHTML = slice.map((a, i) => buildArticleCard(a, i)).join('');
+      loadMoreContainer.style.display = hasMore ? 'block' : 'none';
+
+      // Store for load more
+      grid._articles = articles;
+    }
+
+    function buildArticleCard(article, index) {
+      const img = article.featuredImage || 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=70';
+      const ratingBadge = article.rating
+        ? `<span class="ml-auto text-xs font-mono font-bold text-amber-500">${article.rating}/10</span>`
+        : '';
+
+      return `
+        <a href="/article.html?slug=${article.slug}"
+           class="article-card block animate-fade-in-up opacity-0"
+           style="animation-delay:${index * 0.05}s">
+          <div class="overflow-hidden">
+            <img
+              src="${img}"
+              alt="${ArticleEngine.escapeHtml(article.title)}"
+              loading="lazy"
+              onerror="this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=70'"
+            />
+          </div>
+          <div class="p-4">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="category-badge ${ArticleEngine.categoryColor(article.category)}">${article.category}</span>
+              ${ratingBadge}
+            </div>
+            <h3 class="font-display font-bold text-base leading-snug mb-2 line-clamp-2 hover:text-blue-500 transition-colors">
+              ${ArticleEngine.escapeHtml(article.title)}
+            </h3>
+            <p class="text-sm text-[var(--text-muted)] leading-relaxed line-clamp-2 mb-3">
+              ${ArticleEngine.escapeHtml(article.description || '')}
+            </p>
+            <div class="flex items-center gap-3 text-xs text-[var(--text-muted)]">
+              <time datetime="${article.date}">${ArticleEngine.formatDate(article.date)}</time>
+              <span>•</span>
+              <span>${article.readingTime || 5} min read</span>
+            </div>
+          </div>
+        </a>
+      `;
+    }
+
+    // ── Load More ──────────────────────────────────────
+    document.getElementById('load-more-btn').addEventListener('click', () => {
+      const grid = document.getElementById('articles-grid');
+      const articles = grid._articles || getFilteredArticles();
+      currentPage++;
+      const slice = articles.slice(0, PAGE_SIZE * (currentPage + 1));
+      const newCards = articles.slice(PAGE_SIZE * currentPage, PAGE_SIZE * (currentPage + 1));
+
+      newCards.forEach((a, i) => {
+        grid.insertAdjacentHTML('beforeend', buildArticleCard(a, i));
+      });
+
+      if (slice.length >= articles.length) {
+        document.getElementById('load-more-container').style.display = 'none';
+      }
+    });
+
+    // ── Search ─────────────────────────────────────────
+    const searchInput = document.getElementById('search-input');
+    const searchResults = document.getElementById('search-results');
+
+    searchInput.addEventListener('input', (e) => {
+      const q = e.target.value.trim();
+
+      if (!q) {
+        searchResults.classList.add('hidden');
+        document.getElementById('section-title').textContent =
+          activeCategory === 'All' ? 'Latest Articles' : activeCategory;
+        renderArticlesGrid(getFilteredArticles());
+        return;
+      }
+
+      SearchEngine.debouncedSearch(q, (results) => {
+        // Update grid
+        document.getElementById('section-title').textContent = `Results for "${q}"`;
+        renderArticlesGrid(results);
+
+        // Dropdown suggestions
+        if (results.length && q.length >= 2) {
+          searchResults.classList.remove('hidden');
+          searchResults.innerHTML = results.slice(0, 5).map(a => `
+            <a href="/article.html?slug=${a.slug}" class="search-result-item">
+              <span class="category-badge ${ArticleEngine.categoryColor(a.category)} flex-shrink-0" style="font-size:0.6rem">${a.category}</span>
+              <span class="text-sm font-medium truncate">${SearchEngine.highlight(a.title, q)}</span>
+            </a>
+          `).join('') + (results.length > 5
+            ? `<div class="px-4 py-2 text-xs text-[var(--text-muted)] text-center">${results.length} results total</div>`
+            : '');
+        } else {
+          searchResults.classList.add('hidden');
+        }
+      });
+    });
+
+    // Close dropdown on outside click
+    document.addEventListener('click', (e) => {
+      if (!document.getElementById('search-container').contains(e.target)) {
+        searchResults.classList.add('hidden');
+      }
+    });
+
+    // Keyboard nav: Enter to submit search
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        searchResults.classList.add('hidden');
+        searchInput.blur();
+      }
+    });
+
+    // ── Mobile Search Toggle ───────────────────────────
+    document.getElementById('mobile-search-btn').addEventListener('click', () => {
+      searchInput.focus();
+      searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // ── Mobile Menu Toggle ─────────────────────────────
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    });
+
+    // ── Scroll to Top ──────────────────────────────────
+    const scrollTopBtn = document.getElementById('scroll-top');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) scrollTopBtn.classList.add('visible');
+      else scrollTopBtn.classList.remove('visible');
+    });
+    scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  })();
+  </script>
+
+</body>
+</html>

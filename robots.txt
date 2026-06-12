@@ -1,0 +1,29 @@
+# robots.txt — TechPulse
+# https://yourdomain.com/robots.txt
+
+# Allow all crawlers full access to public content
+User-agent: *
+Allow: /
+
+# Block admin dashboard from all crawlers
+Disallow: /admin.html
+
+# Block any draft or staging paths if added later
+Disallow: /drafts/
+Disallow: /staging/
+
+# Allow Google AdSense crawler
+User-agent: Mediapartners-Google
+Allow: /
+
+# Allow Google Image bot
+User-agent: Googlebot-Image
+Allow: /images/
+Allow: /content/
+
+# Crawl delay for aggressive bots (optional)
+# User-agent: *
+# Crawl-delay: 1
+
+# Sitemap location — update with your real domain
+Sitemap: https://yourdomain.com/sitemap.xml

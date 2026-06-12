@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <script>
+    (function() {
+      var t = localStorage.getItem('tp_theme') ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (t === 'dark') document.documentElement.classList.add('dark');
+    })();
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — TechPulse</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link rel="stylesheet" href="/css/custom.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%233b82f6'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='18' font-weight='800' font-family='system-ui'>T</text></svg>" />
+
+  <style>
+    .admin-sidebar { width: 220px; flex-shrink: 0; }
+    .admin-main { flex: 1; min-width: 0; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .editor-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 900px) { .editor-split { grid-template-columns: 1fr; } }
+    .editor-textarea {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      line-height: 1.7;
+      resize: vertical;
+      min-height: 500px;
+      width: 100%;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .editor-textarea:focus { border-color: var(--accent); }
+    .field-group { margin-bottom: 1.25rem; }
+    .field-label { display: block; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.4rem; }
+    .field-input {
+      width: 100%;
+      padding: 0.6rem 0.9rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .field-input:focus { border-color: var(--accent); }
+    .field-select { appearance: none; background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 0.6rem center; background-size: 1.2em; }
+    .status-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 0.7rem; font-weight: 600; padding: 0.15rem 0.6rem; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .status-published { background: #dcfce7; color: #15803d; }
+    .status-draft { background: #fef9c3; color: #854d0e; }
+    .status-featured { background: #ede9fe; color: #6d28d9; }
+    .dark .status-published { background: #14532d; color: #86efac; }
+    .dark .status-draft { background: #422006; color: #fde68a; }
+    .dark .status-featured { background: #2e1065; color: #c4b5fd; }
+    .sidebar-link { display: flex; align-items: center; gap: 10px; padding: 0.55rem 1rem; border-radius: 8px; font-size: 0.875rem; font-weight: 500; color: var(--text-muted); text-decoration: none; transition: all 0.15s; cursor: pointer; }
+    .sidebar-link:hover { background: var(--bg-base); color: var(--text-primary); }
+    .sidebar-link.active { background: var(--accent); color: white; }
+    .kpi-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; }
+    .toast { position: fixed; bottom: 1.5rem; right: 1.5rem; padding: 0.75rem 1.25rem; border-radius: 10px; font-size: 0.875rem; font-weight: 500; z-index: 9999; animation: fadeInUp 0.25s ease; box-shadow: 0 8px 24px rgba(0,0,0,0.15); max-width: 320px; }
+    .toast-success { background: #16a34a; color: white; }
+    .toast-error   { background: #dc2626; color: white; }
+    .toast-info    { background: var(--accent); color: white; }
+    .article-row { display: grid; grid-template-columns: 1fr auto auto auto auto; align-items: center; gap: 0.75rem; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); transition: background 0.1s; }
+    .article-row:hover { background: var(--bg-base); }
+    .article-row:last-child { border-bottom: none; }
+    /* SEO preview */
+    .seo-preview-title { font-size: 1.1rem; color: #1a0dab; text-decoration: underline; font-family: Arial, sans-serif; }
+    .dark .seo-preview-title { color: #8ab4f8; }
+    .seo-preview-url { font-size: 0.8rem; color: #006621; font-family: Arial, sans-serif; }
+    .dark .seo-preview-url { color: #badc58; }
+    .seo-preview-desc { font-size: 0.85rem; color: #545454; font-family: Arial, sans-serif; line-height: 1.5; }
+    .dark .seo-preview-desc { color: #bdc1c6; }
+    .toggle-switch { position: relative; display: inline-block; width: 40px; height: 22px; }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider { position: absolute; cursor: pointer; inset: 0; background: var(--border); border-radius: 999px; transition: 0.2s; }
+    .toggle-slider::before { content:''; position: absolute; width: 16px; height: 16px; left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: 0.2s; }
+    .toggle-switch input:checked + .toggle-slider { background: var(--accent); }
+    .toggle-switch input:checked + .toggle-slider::before { transform: translateX(18px); }
+  </style>
+</head>
+
+<body class="bg-[var(--bg-base)] text-[var(--text-primary)]">
+
+  <!-- ═══════════════════════════════════════════
+       LOGIN SCREEN
+  ══════════════════════════════════════════════ -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-8 w-full max-w-sm shadow-2xl">
+      <div class="text-center mb-8">
+        <div class="nav-logo text-2xl mb-1 block text-center">Tech<span class="text-blue-500">Pulse</span></div>
+        <div class="text-xs text-[var(--text-muted)] uppercase tracking-widest">Admin Dashboard</div>
+      </div>
+
+      <div id="login-error" class="hidden mb-4 p-3 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 rounded-lg text-red-600 dark:text-red-400 text-sm"></div>
+
+      <div class="field-group">
+        <label class="field-label">Password</label>
+        <input type="password" id="login-password" class="field-input" placeholder="Enter admin password" autocomplete="current-password" />
+      </div>
+
+      <button id="login-btn" class="btn-primary w-full justify-center mt-2">
+        Sign In →
+      </button>
+
+      <p class="text-center text-xs text-[var(--text-muted)] mt-4">
+        Change password in admin.html (line marked ADMIN_PASSWORD)
+      </p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       ADMIN APP (hidden until login)
+  ══════════════════════════════════════════════ -->
+  <div id="admin-app" class="hidden min-h-screen flex flex-col">
+
+    <!-- Top Bar -->
+    <header class="navbar border-b border-[var(--border)] px-4 py-2.5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/" class="nav-logo text-lg">Tech<span>Pulse</span></a>
+        <span class="text-xs bg-blue-600 text-white px-2 py-0.5 rounded-full font-mono">Admin</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/" target="_blank" class="btn-ghost text-xs py-1 px-3">View Site ↗</a>
+        <button data-theme-toggle class="p-2 rounded-lg hover:bg-[var(--bg-base)] transition-all">
+          <svg class="icon-sun w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="icon-moon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+        <button id="logout-btn" class="text-xs text-[var(--text-muted)] hover:text-red-500 transition-colors">Logout</button>
+      </div>
+    </header>
+
+    <!-- Mobile bottom nav bar -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[var(--bg-card)] border-t border-[var(--border)] flex justify-around py-2 px-4">
+      <button class="flex flex-col items-center gap-0.5 text-xs text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors" onclick="showTab('articles')">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        Articles
+      </button>
+      <button class="flex flex-col items-center gap-0.5 text-xs text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors" onclick="showTab('editor'); clearEditor()">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+        New
+      </button>
+      <button class="flex flex-col items-center gap-0.5 text-xs text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors" onclick="showTab('analytics')">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        Analytics
+      </button>
+      <button class="flex flex-col items-center gap-0.5 text-xs text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors" onclick="showTab('settings')">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+        Settings
+      </button>
+    </div>
+
+    <!-- Body: sidebar + main -->
+    <div class="flex flex-1 overflow-hidden">
+
+      <!-- Sidebar -->
+      <nav class="admin-sidebar bg-[var(--bg-card)] border-r border-[var(--border)] p-3 hidden md:flex flex-col gap-1">
+        <button class="sidebar-link active" onclick="showTab('articles')">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          Articles
+        </button>
+        <button class="sidebar-link" onclick="showTab('editor')">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+          New Article
+        </button>
+        <button class="sidebar-link" onclick="showTab('analytics')">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          Analytics
+        </button>
+        <button class="sidebar-link" onclick="showTab('settings')">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+          Settings
+        </button>
+        <div class="mt-auto pt-4 border-t border-[var(--border)]">
+          <div class="text-xs text-[var(--text-muted)] px-1">
+            <div id="gh-status" class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-red-500 inline-block"></span>
+              GitHub: Not connected
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Main area -->
+      <div class="admin-main overflow-y-auto p-5 pb-24 md:pb-5">
+
+        <!-- ══ ARTICLES TAB ══════════════════════════════ -->
+        <div id="tab-articles" class="tab-panel active">
+          <div class="flex items-center justify-between mb-5">
+            <h1 class="font-display text-xl font-bold">Articles</h1>
+            <button class="btn-primary text-sm" onclick="showTab('editor'); clearEditor()">
+              + New Article
+            </button>
+          </div>
+
+          <!-- Filters row -->
+          <div class="flex gap-3 mb-4 flex-wrap">
+            <input type="search" id="articles-search" class="field-input max-w-xs" placeholder="Search articles…" />
+            <select id="articles-sort" class="field-input field-select w-auto">
+              <option value="date-desc">Newest First</option>
+              <option value="date-asc">Oldest First</option>
+              <option value="alpha">A–Z</option>
+            </select>
+            <select id="articles-filter-status" class="field-input field-select w-auto">
+              <option value="all">All Status</option>
+              <option value="published">Published</option>
+              <option value="draft">Draft</option>
+            </select>
+          </div>
+
+          <!-- Articles list -->
+          <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+            <!-- Table header -->
+            <div class="article-row font-display text-xs uppercase tracking-wider text-[var(--text-muted)] bg-[var(--bg-base)]" style="grid-template-columns:1fr auto auto auto auto">
+              <span>Title</span>
+              <span>Category</span>
+              <span>Date</span>
+              <span>Status</span>
+              <span>Actions</span>
+            </div>
+            <div id="articles-list">
+              <div class="p-8 text-center text-[var(--text-muted)] text-sm">
+                <div class="skeleton h-4 w-2/3 rounded mx-auto mb-2"></div>
+                <div class="skeleton h-4 w-1/2 rounded mx-auto mb-2"></div>
+                <div class="skeleton h-4 w-3/5 rounded mx-auto"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ EDITOR TAB ════════════════════════════════ -->
+        <div id="tab-editor" class="tab-panel">
+          <div class="flex items-center justify-between mb-5">
+            <h1 class="font-display text-xl font-bold" id="editor-mode-title">New Article</h1>
+            <div class="flex gap-2">
+              <button class="btn-ghost text-sm" onclick="showTab('articles')">← Back</button>
+              <button id="save-draft-btn" class="btn-ghost text-sm">Save Draft</button>
+              <button id="publish-btn" class="btn-primary text-sm">
+                Publish to GitHub →
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-5">
+
+            <!-- Left: fields + editor -->
+            <div class="xl:col-span-2 space-y-5">
+
+              <!-- Meta fields -->
+              <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5">
+                <h2 class="font-display text-sm font-bold uppercase tracking-wider text-[var(--text-muted)] mb-4">Article Details</h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="sm:col-span-2 field-group mb-0">
+                    <label class="field-label">Title *</label>
+                    <input type="text" id="f-title" class="field-input" placeholder="Article title" oninput="autoSlug()" />
+                  </div>
+
+                  <div class="field-group mb-0">
+                    <label class="field-label">Slug *</label>
+                    <input type="text" id="f-slug" class="field-input font-mono text-sm" placeholder="article-slug" />
+                  </div>
+
+                  <div class="field-group mb-0">
+                    <label class="field-label">Category *</label>
+                    <select id="f-category" class="field-input field-select">
+                      <option value="">Select category…</option>
+                      <option>AI</option>
+                      <option>Software</option>
+                      <option>Gadgets</option>
+                      <option>Reviews</option>
+                      <option>Comparisons</option>
+                      <option>Tutorials</option>
+                      <option>News</option>
+                    </select>
+                  </div>
+
+                  <div class="sm:col-span-2 field-group mb-0">
+                    <label class="field-label">Description (Meta) *</label>
+                    <input type="text" id="f-description" class="field-input" placeholder="150–160 character description for SEO" oninput="updateSEOPreview()" />
+                    <div class="text-xs text-[var(--text-muted)] mt-1" id="desc-counter">0/160</div>
+                  </div>
+
+                  <div class="sm:col-span-2 field-group mb-0">
+                    <label class="field-label">Featured Image URL</label>
+                    <input type="url" id="f-image" class="field-input" placeholder="https://images.unsplash.com/photo-…" />
+                  </div>
+
+                  <div class="field-group mb-0">
+                    <label class="field-label">Author</label>
+                    <input type="text" id="f-author" class="field-input" placeholder="Admin" value="Admin" />
+                  </div>
+
+                  <div class="field-group mb-0">
+                    <label class="field-label">Date</label>
+                    <input type="date" id="f-date" class="field-input" />
+                  </div>
+
+                  <div class="sm:col-span-2 field-group mb-0">
+                    <label class="field-label">Keywords (comma-separated)</label>
+                    <input type="text" id="f-keywords" class="field-input" placeholder="ai, openai, gpt-5, review" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- SEO Fields -->
+              <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5">
+                <h2 class="font-display text-sm font-bold uppercase tracking-wider text-[var(--text-muted)] mb-4">SEO</h2>
+                <div class="space-y-4">
+                  <div class="field-group mb-0">
+                    <label class="field-label">SEO Title <span class="normal-case text-xs">(defaults to article title)</span></label>
+                    <input type="text" id="f-seo-title" class="field-input" placeholder="Optimized title for Google" oninput="updateSEOPreview()" />
+                    <div class="text-xs text-[var(--text-muted)] mt-1" id="seo-title-counter">0/60</div>
+                  </div>
+                  <div class="field-group mb-0">
+                    <label class="field-label">SEO Description <span class="normal-case text-xs">(defaults to description)</span></label>
+                    <textarea id="f-seo-desc" class="field-input" rows="2" placeholder="160 char max description for Google" oninput="updateSEOPreview()"></textarea>
+                    <div class="text-xs text-[var(--text-muted)] mt-1" id="seo-desc-counter">0/160</div>
+                  </div>
+                  <!-- SEO Preview -->
+                  <div class="bg-white dark:bg-[var(--bg-base)] border border-[var(--border)] rounded-lg p-4">
+                    <div class="text-xs text-[var(--text-muted)] font-mono mb-2 uppercase">Google Preview</div>
+                    <div id="seo-preview-title" class="seo-preview-title truncate">Article Title — TechPulse</div>
+                    <div id="seo-preview-url" class="seo-preview-url">https://yourdomain.com/article.html?slug=article-slug</div>
+                    <div id="seo-preview-desc" class="seo-preview-desc mt-1">Article description will appear here.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Review Fields -->
+              <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5">
+                <h2 class="font-display text-sm font-bold uppercase tracking-wider text-[var(--text-muted)] mb-4">Review / Rating <span class="normal-case font-normal text-xs">(optional)</span></h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="field-group mb-0">
+                    <label class="field-label">Rating (0–10)</label>
+                    <input type="number" id="f-rating" class="field-input" min="0" max="10" step="0.1" placeholder="9.4" />
+                  </div>
+                  <div class="sm:col-span-2 field-group mb-0">
+                    <label class="field-label">Verdict</label>
+                    <textarea id="f-verdict" class="field-input" rows="2" placeholder="One-paragraph summary verdict…"></textarea>
+                  </div>
+                  <div class="field-group mb-0">
+                    <label class="field-label">Pros (one per line)</label>
+                    <textarea id="f-pros" class="field-input" rows="4" placeholder="Fast performance&#10;Great battery life&#10;Excellent display"></textarea>
+                  </div>
+                  <div class="field-group mb-0">
+                    <label class="field-label">Cons (one per line)</label>
+                    <textarea id="f-cons" class="field-input" rows="4" placeholder="Expensive&#10;No headphone jack&#10;Heavy"></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Affiliate Links -->
+              <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5">
+                <h2 class="font-display text-sm font-bold uppercase tracking-wider text-[var(--text-muted)] mb-4">Affiliate Links <span class="normal-case font-normal text-xs">(optional)</span></h2>
+                <div id="affiliate-inputs" class="space-y-2 mb-3">
+                  <div class="affiliate-row grid grid-cols-2 gap-2">
+                    <input type="text" placeholder="Label" class="field-input aff-label" />
+                    <input type="url" placeholder="https://…" class="field-input aff-url" />
+                  </div>
+                </div>
+                <button class="btn-ghost text-xs" onclick="addAffiliateRow()">+ Add Link</button>
+              </div>
+
+              <!-- Toggles -->
+              <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5">
+                <h2 class="font-display text-sm font-bold uppercase tracking-wider text-[var(--text-muted)] mb-4">Publish Settings</h2>
+                <div class="space-y-4">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <div class="text-sm font-medium">Featured Article</div>
+                      <div class="text-xs text-[var(--text-muted)]">Show in hero section</div>
+                    </div>
+                    <label class="toggle-switch"><input type="checkbox" id="f-featured" /><span class="toggle-slider"></span></label>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <div class="text-sm font-medium">Save as Draft</div>
+                      <div class="text-xs text-[var(--text-muted)]">Won't appear on site</div>
+                    </div>
+                    <label class="toggle-switch"><input type="checkbox" id="f-draft" /><span class="toggle-slider"></span></label>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right: Markdown editor + preview -->
+            <div class="xl:col-span-1 space-y-5">
+
+              <!-- Editor -->
+              <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5">
+                <div class="flex items-center justify-between mb-3">
+                  <h2 class="font-display text-sm font-bold uppercase tracking-wider text-[var(--text-muted)]">Markdown Content</h2>
+                  <div class="flex gap-1">
+                    <button class="text-xs px-2 py-1 rounded bg-[var(--bg-base)] hover:bg-[var(--border)] transition-all" onclick="insertMd('**', '**')"><b>B</b></button>
+                    <button class="text-xs px-2 py-1 rounded bg-[var(--bg-base)] hover:bg-[var(--border)] transition-all" onclick="insertMd('*', '*')"><i>I</i></button>
+                    <button class="text-xs px-2 py-1 rounded bg-[var(--bg-base)] hover:bg-[var(--border)] transition-all" onclick="insertMd('## ', '')">H2</button>
+                    <button class="text-xs px-2 py-1 rounded bg-[var(--bg-base)] hover:bg-[var(--border)] transition-all" onclick="insertMd('`', '`')">Code</button>
+                    <button class="text-xs px-2 py-1 rounded bg-[var(--bg-base)] hover:bg-[var(--border)] transition-all" onclick="insertMd('[', '](url)')">Link</button>
+                  </div>
+                </div>
+                <textarea
+                  id="f-content"
+                  class="editor-textarea"
+                  placeholder="# Article Title&#10;&#10;Start writing your article here...&#10;&#10;## Section 1&#10;&#10;Content..."
+                  oninput="updatePreview()"
+                  spellcheck="true"
+                ></textarea>
+                <div class="flex justify-between text-xs text-[var(--text-muted)] mt-2">
+                  <span id="word-count">0 words</span>
+                  <span id="reading-time-est">~0 min read</span>
+                </div>
+              </div>
+
+              <!-- Live Preview -->
+              <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5">
+                <h2 class="font-display text-sm font-bold uppercase tracking-wider text-[var(--text-muted)] mb-3">Live Preview</h2>
+                <div id="md-preview" class="article-prose prose-sm max-w-none max-h-96 overflow-y-auto text-sm border border-[var(--border)] rounded-lg p-4 bg-[var(--bg-base)]">
+                  <p class="text-[var(--text-muted)] text-sm">Preview will appear here as you type…</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- GitHub publish status -->
+          <div id="publish-status" class="hidden mt-4 p-4 bg-[var(--bg-card)] border border-[var(--border)] rounded-xl">
+            <div class="flex items-center gap-3">
+              <svg id="publish-spinner" class="w-5 h-5 text-blue-500 animate-spin hidden" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+              </svg>
+              <span id="publish-status-text" class="text-sm"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ ANALYTICS TAB ═════════════════════════════ -->
+        <div id="tab-analytics" class="tab-panel">
+          <h1 class="font-display text-xl font-bold mb-6">Analytics Overview</h1>
+
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div class="kpi-card">
+              <div class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-1">Total Readers</div>
+              <div class="font-display text-2xl font-bold">48,291</div>
+              <div class="text-xs text-green-500 mt-1">↑ 12.4% this month</div>
+            </div>
+            <div class="kpi-card">
+              <div class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-1">Monthly Growth</div>
+              <div class="font-display text-2xl font-bold">+23%</div>
+              <div class="text-xs text-green-500 mt-1">↑ vs last month</div>
+            </div>
+            <div class="kpi-card">
+              <div class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-1">Avg. Session</div>
+              <div class="font-display text-2xl font-bold">4m 32s</div>
+              <div class="text-xs text-green-500 mt-1">↑ 8% vs last month</div>
+            </div>
+            <div class="kpi-card">
+              <div class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-1">Total Articles</div>
+              <div class="font-display text-2xl font-bold" id="kpi-article-count">—</div>
+              <div class="text-xs text-[var(--text-muted)] mt-1">Published</div>
+            </div>
+          </div>
+
+          <!-- Charts row -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+
+            <!-- Daily Views -->
+            <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5">
+              <h3 class="font-display text-sm font-bold mb-4">Daily Page Views (Last 30 Days)</h3>
+              <canvas id="chart-views" height="200"></canvas>
+            </div>
+
+            <!-- Traffic Sources -->
+            <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5">
+              <h3 class="font-display text-sm font-bold mb-4">Traffic Sources</h3>
+              <canvas id="chart-sources" height="200"></canvas>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Top Categories -->
+            <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5">
+              <h3 class="font-display text-sm font-bold mb-4">Views by Category</h3>
+              <canvas id="chart-categories" height="200"></canvas>
+            </div>
+
+            <!-- Top Articles -->
+            <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5">
+              <h3 class="font-display text-sm font-bold mb-4">Top Articles</h3>
+              <div id="top-articles-list" class="space-y-3"></div>
+            </div>
+          </div>
+
+          <p class="text-xs text-[var(--text-muted)] mt-6 text-center">
+            📊 Charts above use demo data. Connect Google Analytics (GA4) for real metrics.
+          </p>
+        </div>
+
+        <!-- ══ SETTINGS TAB ═══════════════════════════════ -->
+        <div id="tab-settings" class="tab-panel">
+          <h1 class="font-display text-xl font-bold mb-6">Settings</h1>
+
+          <!-- GitHub Settings -->
+          <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-6 mb-5">
+            <h2 class="font-display text-base font-bold mb-1">GitHub Integration</h2>
+            <p class="text-sm text-[var(--text-muted)] mb-5">Connect your GitHub repository to publish articles directly. Your token is stored in sessionStorage and cleared when the tab closes.</p>
+
+            <div class="space-y-4 max-w-lg">
+              <div class="field-group mb-0">
+                <label class="field-label">Repository (owner/repo)</label>
+                <input type="text" id="gh-repo" class="field-input font-mono" placeholder="username/my-techpulse-site" />
+              </div>
+              <div class="field-group mb-0">
+                <label class="field-label">Branch</label>
+                <input type="text" id="gh-branch" class="field-input font-mono" placeholder="main" value="main" />
+              </div>
+              <div class="field-group mb-0">
+                <label class="field-label">Personal Access Token (PAT)</label>
+                <input type="password" id="gh-token" class="field-input font-mono" placeholder="github_pat_…" autocomplete="off" />
+                <p class="text-xs text-[var(--text-muted)] mt-1">
+                  Create at GitHub → Settings → Developer Settings → Fine-grained tokens.<br/>
+                  Required permission: <strong>Contents: Read and Write</strong> on this repository only.
+                </p>
+              </div>
+              <div class="flex gap-3">
+                <button id="gh-save-btn" class="btn-primary text-sm">Save & Connect</button>
+                <button id="gh-test-btn" class="btn-ghost text-sm">Test Connection</button>
+                <button id="gh-clear-btn" class="btn-ghost text-sm text-red-500">Disconnect</button>
+              </div>
+              <div id="gh-test-result" class="hidden p-3 rounded-lg text-sm"></div>
+            </div>
+          </div>
+
+          <!-- Security Note -->
+          <div class="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-2xl p-5 mb-5">
+            <h3 class="font-bold text-amber-700 dark:text-amber-400 text-sm mb-2">🔒 Security Notes</h3>
+            <ul class="text-sm text-amber-700 dark:text-amber-300 space-y-1 list-disc list-inside">
+              <li>Your PAT is stored in <code class="font-mono text-xs">sessionStorage</code> — it's cleared when you close the tab</li>
+              <li>Never commit your PAT to your repository</li>
+              <li>Use a fine-grained PAT scoped only to this repository</li>
+              <li>The admin page should ideally be excluded from public search engines (it already has noindex)</li>
+              <li>Change the admin password below — it's stored as a SHA-256 hash</li>
+            </ul>
+          </div>
+
+          <!-- Password Change -->
+          <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-6">
+            <h2 class="font-display text-base font-bold mb-1">Change Admin Password</h2>
+            <p class="text-sm text-[var(--text-muted)] mb-5">The password is hashed with SHA-256 in the browser. After changing, update <code class="font-mono text-xs">ADMIN_PASSWORD_HASH</code> in admin.html.</p>
+            <div class="space-y-4 max-w-sm">
+              <div class="field-group mb-0">
+                <label class="field-label">New Password</label>
+                <input type="password" id="new-password" class="field-input" />
+              </div>
+              <button id="hash-password-btn" class="btn-ghost text-sm">Generate Hash</button>
+              <div id="password-hash-result" class="hidden p-3 bg-[var(--bg-base)] border border-[var(--border)] rounded-lg">
+                <div class="text-xs text-[var(--text-muted)] mb-1">Copy this hash into admin.html:</div>
+                <code id="password-hash-value" class="font-mono text-xs break-all text-green-500"></code>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /admin-main -->
+    </div><!-- /flex -->
+  </div><!-- /admin-app -->
+
+  <!-- Toast container -->
+  <div id="toast-container"></div>
+
+  <!-- ═══ SCRIPTS ═══ -->
+  <script src="/js/articles.js"></script>
+  <script src="/js/github.js"></script>
+  <script src="/js/theme.js"></script>
+
+  <script>
+  // ════════════════════════════════════════════════════
+  // ADMIN CONTROLLER
+  // ════════════════════════════════════════════════════
+
+  // ── IMPORTANT: Change this password before deploying ─
+  // 1. Go to Settings tab → Change Admin Password
+  // 2. Enter your new password → click Generate Hash
+  // 3. Replace the hash string below with your generated one
+  // 4. Save and commit admin.html to GitHub
+  // DO NOT leave the default hash in production.
+  const ADMIN_PASSWORD_HASH = 'REPLACE_THIS_WITH_YOUR_GENERATED_HASH';
+  // ─────────────────────────────────────────────────────
+
+  let articlesCache = [];
+  let editingSlug = null;
+
+  // ── Utility: SHA-256 hash ────────────────────────────
+  async function sha256(message) {
+    const msgBuffer = new TextEncoder().encode(message);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  // ── Toast notifications ──────────────────────────────
+  function toast(msg, type = 'info') {
+    const el = document.createElement('div');
+    el.className = `toast toast-${type}`;
+    el.textContent = msg;
+    document.getElementById('toast-container').appendChild(el);
+    setTimeout(() => el.remove(), 4000);
+  }
+
+  // ── Login ────────────────────────────────────────────
+  // ── First-run helper ─────────────────────────────────
+  // If ADMIN_PASSWORD_HASH is the placeholder, auto-generate hash for "techpulse2026"
+  // so the admin can log in once to change it. Remove after first login.
+  (async function() {
+    if (ADMIN_PASSWORD_HASH === 'REPLACE_THIS_WITH_YOUR_GENERATED_HASH') {
+      // Temporarily use hash of 'techpulse2026' so first login works
+      // CHANGE YOUR PASSWORD IMMEDIATELY after first login
+      const defaultHash = await sha256('techpulse2026');
+      window._defaultHash = defaultHash;
+      document.querySelector('#login-screen p').innerHTML =
+        '⚠️ <strong>Default password is active.</strong> Log in with <code>techpulse2026</code> then change it in Settings immediately.';
+    }
+  })();
+
+  document.getElementById('login-btn').addEventListener('click', async () => {
+    const pw = document.getElementById('login-password').value;
+    const hash = await sha256(pw);
+    const validHash = ADMIN_PASSWORD_HASH === 'REPLACE_THIS_WITH_YOUR_GENERATED_HASH' ? window._defaultHash : ADMIN_PASSWORD_HASH;
+    if (hash === validHash) {
+      sessionStorage.setItem('tp_admin', '1');
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('admin-app').classList.remove('hidden');
+      initAdmin();
+    } else {
+      const err = document.getElementById('login-error');
+      err.textContent = 'Incorrect password. Try again.';
+      err.classList.remove('hidden');
+    }
+  });
+
+  document.getElementById('login-password').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') document.getElementById('login-btn').click();
+  });
+
+  document.getElementById('logout-btn').addEventListener('click', () => {
+    sessionStorage.removeItem('tp_admin');
+    location.reload();
+  });
+
+  // Check if already logged in
+  if (sessionStorage.getItem('tp_admin') === '1') {
+    document.getElementById('login-screen').classList.add('hidden');
+    document.getElementById('admin-app').classList.remove('hidden');
+    window.addEventListener('DOMContentLoaded', initAdmin);
+  }
+
+  // ── Admin Init ───────────────────────────────────────
+  async function initAdmin() {
+    // Set today's date in editor
+    document.getElementById('f-date').value = new Date().toISOString().split('T')[0];
+
+    // Load articles
+    await loadArticlesList();
+
+    // Init analytics charts
+    initCharts();
+
+    // GitHub status
+    updateGHStatus();
+
+    // Load saved GitHub settings (if any)
+    const savedRepo = GitHubAPI.getRepo();
+    const savedBranch = GitHubAPI.getBranch();
+    if (savedRepo) document.getElementById('gh-repo').value = savedRepo;
+    if (savedBranch) document.getElementById('gh-branch').value = savedBranch;
+  }
+
+  // ── Tab switching ────────────────────────────────────
+  function showTab(name) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+    document.getElementById(`tab-${name}`).classList.add('active');
+    document.querySelector(`[onclick="showTab('${name}')"]`)?.classList.add('active');
+  }
+
+  // ── Load articles list ────────────────────────────────
+  async function loadArticlesList() {
+    const data = await ArticleEngine.loadIndex();
+    articlesCache = data.articles || [];
+
+    // KPI count
+    const published = articlesCache.filter(a => a.status === 'published').length;
+    const kpiEl = document.getElementById('kpi-article-count');
+    if (kpiEl) kpiEl.textContent = published;
+
+    renderArticlesList(articlesCache);
+  }
+
+  function renderArticlesList(articles) {
+    const el = document.getElementById('articles-list');
+
+    if (!articles.length) {
+      el.innerHTML = `<div class="p-8 text-center text-[var(--text-muted)] text-sm">No articles yet. <button class="text-blue-500 underline" onclick="showTab('editor')">Create your first article</button>.</div>`;
+      return;
+    }
+
+    el.innerHTML = articles.map(a => `
+      <div class="article-row" style="grid-template-columns:1fr 100px 100px 90px auto">
+        <div>
+          <div class="font-medium text-sm truncate" title="${ArticleEngine.escapeHtml(a.title)}">${ArticleEngine.escapeHtml(a.title)}</div>
+          <div class="text-xs text-[var(--text-muted)] font-mono mt-0.5">${a.slug}</div>
+        </div>
+        <span class="category-badge ${ArticleEngine.categoryColor(a.category)} text-xs hidden sm:inline-flex">${a.category || '—'}</span>
+        <span class="text-xs text-[var(--text-muted)] hidden sm:block">${a.date || '—'}</span>
+        <span class="status-badge ${a.status === 'published' ? 'status-published' : 'status-draft'}">${a.status || 'draft'}</span>
+        <div class="flex items-center gap-1">
+          <a href="/article.html?slug=${a.slug}" target="_blank" class="p-1.5 rounded-lg hover:bg-[var(--bg-base)] transition-all text-[var(--text-muted)]" title="View">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          </a>
+          <button class="p-1.5 rounded-lg hover:bg-[var(--bg-base)] transition-all text-[var(--text-muted)]" onclick="editArticle('${a.slug}')" title="Edit">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+          </button>
+          <button class="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/40 transition-all text-[var(--text-muted)] hover:text-red-500" onclick="deleteArticle('${a.slug}', '${ArticleEngine.escapeHtml(a.title)}')" title="Delete">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          </button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ── Article filters ───────────────────────────────────
+  ['articles-search', 'articles-sort', 'articles-filter-status'].forEach(id => {
+    document.getElementById(id)?.addEventListener('input', filterArticles);
+    document.getElementById(id)?.addEventListener('change', filterArticles);
+  });
+
+  function filterArticles() {
+    const q = document.getElementById('articles-search').value.toLowerCase();
+    const sort = document.getElementById('articles-sort').value;
+    const status = document.getElementById('articles-filter-status').value;
+
+    let filtered = articlesCache.filter(a => {
+      const matchQ = !q || a.title.toLowerCase().includes(q) || a.slug.toLowerCase().includes(q);
+      const matchS = status === 'all' || a.status === status;
+      return matchQ && matchS;
+    });
+
+    if (sort === 'date-desc') filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
+    if (sort === 'date-asc')  filtered.sort((a, b) => new Date(a.date) - new Date(b.date));
+    if (sort === 'alpha')     filtered.sort((a, b) => a.title.localeCompare(b.title));
+
+    renderArticlesList(filtered);
+  }
+
+  // ── Editor ────────────────────────────────────────────
+  function clearEditor() {
+    editingSlug = null;
+    document.getElementById('editor-mode-title').textContent = 'New Article';
+    document.getElementById('f-title').value = '';
+    document.getElementById('f-slug').value = '';
+    document.getElementById('f-description').value = '';
+    document.getElementById('f-category').value = '';
+    document.getElementById('f-image').value = '';
+    document.getElementById('f-author').value = 'Admin';
+    document.getElementById('f-date').value = new Date().toISOString().split('T')[0];
+    document.getElementById('f-keywords').value = '';
+    document.getElementById('f-seo-title').value = '';
+    document.getElementById('f-seo-desc').value = '';
+    document.getElementById('f-rating').value = '';
+    document.getElementById('f-verdict').value = '';
+    document.getElementById('f-pros').value = '';
+    document.getElementById('f-cons').value = '';
+    document.getElementById('f-featured').checked = false;
+    document.getElementById('f-draft').checked = false;
+    document.getElementById('f-content').value = '';
+    updatePreview();
+    updateSEOPreview();
+  }
+
+  async function editArticle(slug) {
+    showTab('editor');
+    editingSlug = slug;
+    document.getElementById('editor-mode-title').textContent = 'Edit Article';
+
+    const meta = articlesCache.find(a => a.slug === slug);
+    if (!meta) { toast('Article not found in index', 'error'); return; }
+
+    // Populate fields from index meta
+    document.getElementById('f-title').value       = meta.title || '';
+    document.getElementById('f-slug').value        = meta.slug || '';
+    document.getElementById('f-description').value = meta.description || '';
+    document.getElementById('f-category').value    = meta.category || '';
+    document.getElementById('f-image').value       = meta.featuredImage || '';
+    document.getElementById('f-author').value      = meta.author || 'Admin';
+    document.getElementById('f-date').value        = meta.date || '';
+    document.getElementById('f-keywords').value    = (meta.keywords || []).join(', ');
+    document.getElementById('f-rating').value      = meta.rating || '';
+    document.getElementById('f-featured').checked  = !!meta.featured;
+    document.getElementById('f-draft').checked     = meta.status === 'draft';
+
+    updateSEOPreview();
+    updateWordCount();
+
+    // Load Markdown content - from GitHub if connected, otherwise show notice
+    if (GitHubAPI.isConfigured()) {
+      toast('Loading article content from GitHub…', 'info');
+      try {
+        const md = await GitHubAPI.fetchArticleContent(slug);
+        if (md) {
+          const parsed = ArticleEngine.parseFrontMatter(md);
+          document.getElementById('f-content').value = parsed.content;
+          // Populate review fields from front matter
+          if (parsed.meta.verdict) document.getElementById('f-verdict').value = parsed.meta.verdict;
+          if (parsed.meta.pros && parsed.meta.pros.length) document.getElementById('f-pros').value = parsed.meta.pros.join('\n');
+          if (parsed.meta.cons && parsed.meta.cons.length) document.getElementById('f-cons').value = parsed.meta.cons.join('\n');
+          updatePreview();
+          updateWordCount();
+          toast('Article loaded from GitHub', 'success');
+        } else {
+          toast('Could not load content — paste Markdown manually', 'info');
+        }
+      } catch(e) {
+        toast('GitHub fetch failed — paste Markdown manually', 'error');
+      }
+    } else {
+      // No GitHub connection: show a helpful notice in the editor
+      document.getElementById('f-content').value = '';
+      const notice = document.createElement('div');
+      notice.className = 'p-3 mb-3 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-lg text-amber-700 dark:text-amber-400 text-xs';
+      notice.textContent = '⚠️ GitHub not connected — paste the article Markdown content below to edit and re-publish.';
+      document.getElementById('f-content').before(notice);
+      updatePreview();
+    }
+  }
+
+  // Auto-generate slug from title
+  function autoSlug() {
+    const title = document.getElementById('f-title').value;
+    const slug = title.toLowerCase()
+      .replace(/[^a-z0-9\s-]/g, '')
+      .replace(/\s+/g, '-')
+      .replace(/-+/g, '-')
+      .slice(0, 80);
+    document.getElementById('f-slug').value = slug;
+    updateSEOPreview();
+  }
+
+  // Description character counter
+  document.getElementById('f-description').addEventListener('input', function() {
+    document.getElementById('desc-counter').textContent = `${this.value.length}/160`;
+    updateSEOPreview();
+  });
+
+  document.getElementById('f-seo-title').addEventListener('input', function() {
+    document.getElementById('seo-title-counter').textContent = `${this.value.length}/60`;
+  });
+
+  document.getElementById('f-seo-desc').addEventListener('input', function() {
+    document.getElementById('seo-desc-counter').textContent = `${this.value.length}/160`;
+  });
+
+  // Live preview
+  function updatePreview() {
+    const md = document.getElementById('f-content').value;
+    const html = marked.parse(md || '*No content yet…*');
+    document.getElementById('md-preview').innerHTML = html;
+    updateWordCount();
+  }
+
+  function updateWordCount() {
+    const txt = document.getElementById('f-content').value;
+    const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+    const mins = Math.max(1, Math.ceil(words / 200));
+    document.getElementById('word-count').textContent = `${words.toLocaleString()} words`;
+    document.getElementById('reading-time-est').textContent = `~${mins} min read`;
+  }
+
+  // SEO preview
+  function updateSEOPreview() {
+    const title = document.getElementById('f-seo-title').value || document.getElementById('f-title').value || 'Article Title';
+    const slug = document.getElementById('f-slug').value || 'article-slug';
+    const desc = document.getElementById('f-seo-desc').value || document.getElementById('f-description').value || 'Article description will appear here.';
+
+    document.getElementById('seo-preview-title').textContent = `${title} — TechPulse`;
+    document.getElementById('seo-preview-url').textContent = `https://yourdomain.com/article.html?slug=${slug}`;
+    document.getElementById('seo-preview-desc').textContent = desc.slice(0, 160);
+  }
+
+  // Markdown helpers
+  function insertMd(before, after) {
+    const ta = document.getElementById('f-content');
+    const start = ta.selectionStart;
+    const end = ta.selectionEnd;
+    const selected = ta.value.slice(start, end);
+    const newText = before + (selected || 'text') + after;
+    ta.value = ta.value.slice(0, start) + newText + ta.value.slice(end);
+    ta.focus();
+    ta.setSelectionRange(start + before.length, start + before.length + (selected || 'text').length);
+    updatePreview();
+  }
+
+  // Affiliate rows
+  function addAffiliateRow() {
+    const div = document.createElement('div');
+    div.className = 'affiliate-row grid grid-cols-2 gap-2';
+    div.innerHTML = `<input type="text" placeholder="Label" class="field-input aff-label" /><input type="url" placeholder="https://…" class="field-input aff-url" />`;
+    document.getElementById('affiliate-inputs').appendChild(div);
+  }
+
+  // ── Build front matter ────────────────────────────────
+  function buildFrontMatter(status) {
+    const title    = document.getElementById('f-title').value.trim();
+    const slug     = document.getElementById('f-slug').value.trim();
+    const desc     = document.getElementById('f-description').value.trim();
+    const category = document.getElementById('f-category').value;
+    const author   = document.getElementById('f-author').value.trim() || 'Admin';
+    const date     = document.getElementById('f-date').value;
+    const image    = document.getElementById('f-image').value.trim();
+    const keywords = document.getElementById('f-keywords').value.split(',').map(k => k.trim()).filter(Boolean);
+    const seoTitle = document.getElementById('f-seo-title').value.trim();
+    const seoDesc  = document.getElementById('f-seo-desc').value.trim();
+    const rating   = parseFloat(document.getElementById('f-rating').value) || null;
+    const verdict  = document.getElementById('f-verdict').value.trim();
+    const pros     = document.getElementById('f-pros').value.split('\n').map(s => s.trim()).filter(Boolean);
+    const cons     = document.getElementById('f-cons').value.split('\n').map(s => s.trim()).filter(Boolean);
+    const featured = document.getElementById('f-featured').checked;
+    const isDraft  = document.getElementById('f-draft').checked;
+
+    const content  = document.getElementById('f-content').value;
+    const readTime = Math.max(1, Math.ceil((content.trim().split(/\s+/).length || 1) / 200));
+
+    // Affiliate links
+    const affRows = document.querySelectorAll('.affiliate-row');
+    const affiliateLinks = [];
+    affRows.forEach(row => {
+      const label = row.querySelector('.aff-label').value.trim();
+      const url   = row.querySelector('.aff-url').value.trim();
+      if (label && url) affiliateLinks.push({ label, url });
+    });
+
+    const fm = [
+      '---',
+      `title: "${title}"`,
+      `slug: ${slug}`,
+      `description: "${desc}"`,
+      `category: ${category}`,
+      `author: ${author}`,
+      `date: ${date}`,
+      `featuredImage: "${image}"`,
+      `keywords:`,
+      ...keywords.map(k => `  - ${k}`),
+      `featured: ${featured}`,
+      `status: ${status}`,
+      `views: 0`,
+      rating ? `rating: ${rating}` : `rating: null`,
+      verdict ? `verdict: "${verdict}"` : `verdict: null`,
+      pros.length ? `pros:\n${pros.map(p => `  - "${p}"`).join('\n')}` : `pros: []`,
+      cons.length ? `cons:\n${cons.map(c => `  - "${c}"`).join('\n')}` : `cons: []`,
+      affiliateLinks.length
+        ? `affiliateLinks:\n${affiliateLinks.map(l => `  - label: "${l.label}"\n    url: "${l.url}"`).join('\n')}`
+        : `affiliateLinks: []`,
+      seoTitle ? `seoTitle: "${seoTitle}"` : `seoTitle: "${title}"`,
+      seoDesc ? `seoDescription: "${seoDesc}"` : `seoDescription: "${desc}"`,
+      `readingTime: ${readTime}`,
+      '---',
+      '',
+      content
+    ].join('\n');
+
+    return { fm, meta: { slug, title, description: desc, category, author, date, featuredImage: image, keywords, featured, status, views: 0, rating, readingTime: readTime } };
+  }
+
+  // ── Validate form ─────────────────────────────────────
+  function validateForm() {
+    const required = [
+      { id: 'f-title', name: 'Title' },
+      { id: 'f-slug', name: 'Slug' },
+      { id: 'f-category', name: 'Category' },
+      { id: 'f-description', name: 'Description' },
+      { id: 'f-content', name: 'Content' }
+    ];
+    for (const f of required) {
+      if (!document.getElementById(f.id).value.trim()) {
+        toast(`${f.name} is required`, 'error');
+        document.getElementById(f.id).focus();
+        return false;
+      }
+    }
+    return true;
+  }
+
+  // ── Publish to GitHub ─────────────────────────────────
+  document.getElementById('publish-btn').addEventListener('click', async () => {
+    if (!validateForm()) return;
+
+    if (!GitHubAPI.isConfigured()) {
+      toast('GitHub not configured. Go to Settings → GitHub Integration.', 'error');
+      showTab('settings');
+      return;
+    }
+
+    const { fm, meta } = buildFrontMatter('published');
+    const status = document.getElementById('publish-status');
+    const spinner = document.getElementById('publish-spinner');
+    const statusText = document.getElementById('publish-status-text');
+
+    status.classList.remove('hidden');
+    spinner.classList.remove('hidden');
+    statusText.textContent = 'Publishing to GitHub…';
+
+    try {
+      // Step 1
+      statusText.textContent = '1/2 — Publishing Markdown file…';
+      await GitHubAPI.publishArticle(meta.slug, fm);
+
+      // Step 2
+      statusText.textContent = '2/2 — Updating article index…';
+      const index = await GitHubAPI.fetchIndex();
+      const existingIdx = index.articles.findIndex(a => a.slug === meta.slug);
+      if (existingIdx >= 0) index.articles[existingIdx] = { ...index.articles[existingIdx], ...meta };
+      else index.articles.unshift(meta);
+      index.meta.lastUpdated = new Date().toISOString();
+      index.meta.totalArticles = index.articles.filter(a => a.status === 'published').length;
+      await GitHubAPI.updateIndex(index);
+
+      spinner.classList.add('hidden');
+      statusText.textContent = `✅ Published! GitHub Pages will rebuild in ~1 minute.`;
+      statusText.parentElement.innerHTML = `<span class="text-green-500 font-medium">✅ Published successfully! GitHub Pages will redeploy in ~1 minute.</span> <a href="/article.html?slug=${meta.slug}" target="_blank" class="text-blue-500 underline text-sm ml-2">View article ↗</a>`;
+
+      toast('Article published successfully!', 'success');
+      await loadArticlesList();
+    } catch (err) {
+      spinner.classList.add('hidden');
+      statusText.textContent = `❌ Error: ${err.message}`;
+      toast(`Publish failed: ${err.message}`, 'error');
+    }
+  });
+
+  // ── Save Draft ────────────────────────────────────────
+  document.getElementById('save-draft-btn').addEventListener('click', async () => {
+    if (!validateForm()) return;
+
+    if (!GitHubAPI.isConfigured()) {
+      toast('GitHub not configured. Please set up GitHub in Settings.', 'error');
+      return;
+    }
+
+    const { fm, meta } = buildFrontMatter('draft');
+    try {
+      await GitHubAPI.publishArticle(meta.slug, fm);
+      const index = await GitHubAPI.fetchIndex();
+      const existingIdx = index.articles.findIndex(a => a.slug === meta.slug);
+      if (existingIdx >= 0) index.articles[existingIdx] = { ...index.articles[existingIdx], ...meta, status: 'draft' };
+      else index.articles.unshift({ ...meta, status: 'draft' });
+      index.meta.lastUpdated = new Date().toISOString();
+      await GitHubAPI.updateIndex(index);
+      toast('Draft saved to GitHub', 'success');
+      await loadArticlesList();
+    } catch (err) {
+      toast(`Save failed: ${err.message}`, 'error');
+    }
+  });
+
+  // ── Delete Article ────────────────────────────────────
+  async function deleteArticle(slug, title) {
+    if (!confirm(`Delete "${title}"?\n\nThis will remove the file from GitHub and update the index. This cannot be undone.`)) return;
+
+    if (!GitHubAPI.isConfigured()) {
+      toast('GitHub not configured', 'error');
+      return;
+    }
+
+    try {
+      toast('Deleting…', 'info');
+      await GitHubAPI.fullDelete(slug);
+      toast(`"${title}" deleted`, 'success');
+      await loadArticlesList();
+    } catch (err) {
+      toast(`Delete failed: ${err.message}`, 'error');
+    }
+  }
+
+  // ── GitHub Settings ───────────────────────────────────
+  document.getElementById('gh-save-btn').addEventListener('click', () => {
+    const repo   = document.getElementById('gh-repo').value.trim();
+    const branch = document.getElementById('gh-branch').value.trim() || 'main';
+    const token  = document.getElementById('gh-token').value.trim();
+
+    if (!repo || !token) { toast('Repository and token are required', 'error'); return; }
+
+    GitHubAPI.saveRepo(repo, branch);
+    GitHubAPI.saveToken(token);
+    updateGHStatus();
+    toast('GitHub credentials saved for this session', 'success');
+  });
+
+  document.getElementById('gh-test-btn').addEventListener('click', async () => {
+    const result = await GitHubAPI.testConnection();
+    const el = document.getElementById('gh-test-result');
+    el.classList.remove('hidden');
+    if (result.success) {
+      el.className = 'p-3 rounded-lg text-sm bg-green-50 dark:bg-green-950/40 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-400';
+      el.textContent = `✅ Connected to ${result.repo} (${result.private ? 'private' : 'public'}, default branch: ${result.defaultBranch})`;
+      toast('GitHub connection successful', 'success');
+    } else {
+      el.className = 'p-3 rounded-lg text-sm bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400';
+      el.textContent = `❌ ${result.error}`;
+      toast('Connection failed', 'error');
+    }
+    updateGHStatus();
+  });
+
+  document.getElementById('gh-clear-btn').addEventListener('click', () => {
+    GitHubAPI.clearCredentials();
+    document.getElementById('gh-token').value = '';
+    updateGHStatus();
+    toast('GitHub credentials cleared', 'info');
+  });
+
+  function updateGHStatus() {
+    const el = document.getElementById('gh-status');
+    if (GitHubAPI.isConfigured()) {
+      el.innerHTML = `<span class="w-2 h-2 rounded-full bg-green-500 inline-block"></span> GitHub: ${GitHubAPI.getRepo()}`;
+    } else {
+      el.innerHTML = `<span class="w-2 h-2 rounded-full bg-red-500 inline-block"></span> GitHub: Not connected`;
+    }
+  }
+
+  // ── Password Hasher ───────────────────────────────────
+  document.getElementById('hash-password-btn').addEventListener('click', async () => {
+    const pw = document.getElementById('new-password').value;
+    if (!pw) { toast('Enter a password first', 'error'); return; }
+    const hash = await sha256(pw);
+    document.getElementById('password-hash-result').classList.remove('hidden');
+    document.getElementById('password-hash-value').textContent = hash;
+  });
+
+  // ── Charts ────────────────────────────────────────────
+  function initCharts() {
+    const isDark = document.documentElement.classList.contains('dark');
+    const gridColor = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
+    const labelColor = isDark ? '#8b949e' : '#64748b';
+
+    Chart.defaults.color = labelColor;
+    Chart.defaults.borderColor = gridColor;
+
+    // Daily views line chart
+    const days = Array.from({ length: 30 }, (_, i) => {
+      const d = new Date();
+      d.setDate(d.getDate() - (29 - i));
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    });
+
+    const viewData = Array.from({ length: 30 }, () => Math.floor(800 + Math.random() * 2400));
+
+    new Chart(document.getElementById('chart-views'), {
+      type: 'line',
+      data: {
+        labels: days,
+        datasets: [{
+          label: 'Page Views',
+          data: viewData,
+          borderColor: '#3b82f6',
+          backgroundColor: 'rgba(59,130,246,0.08)',
+          borderWidth: 2,
+          fill: true,
+          tension: 0.4,
+          pointRadius: 0,
+          pointHoverRadius: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { maxTicksLimit: 6, color: labelColor }, grid: { color: gridColor } },
+          y: { ticks: { color: labelColor }, grid: { color: gridColor } }
+        }
+      }
+    });
+
+    // Traffic sources pie
+    new Chart(document.getElementById('chart-sources'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Google Search', 'Direct', 'Social', 'Referral'],
+        datasets: [{
+          data: [58, 22, 13, 7],
+          backgroundColor: ['#3b82f6', '#8b5cf6', '#10b981', '#f59e0b'],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'bottom', labels: { color: labelColor, padding: 16 } }
+        }
+      }
+    });
+
+    // Categories bar
+    new Chart(document.getElementById('chart-categories'), {
+      type: 'bar',
+      data: {
+        labels: ['AI', 'Software', 'Tutorials', 'Reviews', 'Comparisons', 'Gadgets', 'News'],
+        datasets: [{
+          label: 'Views',
+          data: [12400, 8900, 7200, 6100, 5400, 4800, 3900],
+          backgroundColor: '#3b82f6',
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: labelColor }, grid: { display: false } },
+          y: { ticks: { color: labelColor }, grid: { color: gridColor } }
+        }
+      }
+    });
+
+    // Top articles list
+    const topArticles = articlesCache
+      .sort((a, b) => (b.views || 0) - (a.views || 0))
+      .slice(0, 5);
+
+    const maxViews = topArticles[0]?.views || 1;
+    document.getElementById('top-articles-list').innerHTML = topArticles.map(a => `
+      <div>
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-sm font-medium truncate pr-2">${ArticleEngine.escapeHtml(a.title)}</span>
+          <span class="text-xs text-[var(--text-muted)] flex-shrink-0">${(a.views || 0).toLocaleString()}</span>
+        </div>
+        <div class="w-full bg-[var(--border)] rounded-full h-1.5">
+          <div class="bg-blue-500 h-1.5 rounded-full" style="width:${Math.round(((a.views || 0) / maxViews) * 100)}%"></div>
+        </div>
+      </div>
+    `).join('') || '<p class="text-sm text-[var(--text-muted)]">No articles yet</p>';
+  }
+
+  </script>
+</body>
+</html>

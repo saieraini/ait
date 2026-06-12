@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TechPulse Sitemap
+  ═══════════════════════════════════════════════════════════════
+  HOW TO MAINTAIN THIS SITEMAP:
+
+  1. Every time you publish a new article, add a <url> entry below.
+  2. Update <lastmod> on the homepage and category pages monthly.
+  3. Submit this sitemap to Google Search Console:
+     → https://search.google.com/search-console
+     → Sitemaps → Enter "sitemap.xml" → Submit
+  4. Re-submit after adding 10+ new articles.
+  5. Ping Google when updated (optional):
+     → https://www.google.com/ping?sitemap=https://yourdomain.com/sitemap.xml
+
+  PRIORITY GUIDE:
+  - 1.0 = Homepage (highest)
+  - 0.9 = Featured articles
+  - 0.8 = Regular articles
+  - 0.6 = Category pages
+  - 0.4 = Static pages (About, Privacy)
+
+  CHANGEFREQ GUIDE:
+  - daily   = Homepage (new articles added daily)
+  - weekly  = Active articles
+  - monthly = Static pages and old articles
+  ═══════════════════════════════════════════════════════════════
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <!-- ── Homepage ──────────────────────────────────────── -->
+  <url>
+    <loc>https://yourdomain.com/</loc>
+    <lastmod>2026-06-04</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- ── Static Pages ──────────────────────────────────── -->
+  <url>
+    <loc>https://yourdomain.com/about.html</loc>
+    <lastmod>2026-06-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+  <url>
+    <loc>https://yourdomain.com/privacy.html</loc>
+    <lastmod>2026-06-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <!-- ── Category Pages (via URL parameters) ───────────── -->
+  <url>
+    <loc>https://yourdomain.com/?cat=AI</loc>
+    <lastmod>2026-06-04</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://yourdomain.com/?cat=Software</loc>
+    <lastmod>2026-06-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://yourdomain.com/?cat=Gadgets</loc>
+    <lastmod>2026-06-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://yourdomain.com/?cat=Reviews</loc>
+    <lastmod>2026-06-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://yourdomain.com/?cat=Comparisons</loc>
+    <lastmod>2026-06-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://yourdomain.com/?cat=Tutorials</loc>
+    <lastmod>2026-06-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://yourdomain.com/?cat=News</loc>
+    <lastmod>2026-06-04</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- ══════════════════════════════════════════════════════
+       ARTICLES — Add one <url> block per article below.
+       Copy the template and fill in your values.
+
+       TEMPLATE:
+       <url>
+         <loc>https://yourdomain.com/article.html?slug=YOUR-SLUG</loc>
+         <lastmod>YYYY-MM-DD</lastmod>
+         <changefreq>monthly</changefreq>
+         <priority>0.8</priority>
+         <image:image>
+           <image:loc>https://yourdomain.com/images/YOUR-IMAGE.jpg</image:loc>
+           <image:title>Article Title</image:title>
+         </image:image>
+       </url>
+  ════════════════════════════════════════════════════════ -->
+
+  <!-- Article: GPT-5 Complete Review (Featured) -->
+  <url>
+    <loc>https://yourdomain.com/article.html?slug=gpt-5-complete-review</loc>
+    <lastmod>2026-06-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&amp;q=80</image:loc>
+      <image:title>GPT-5 Complete Review: The AI That Changes Everything</image:title>
+    </image:image>
+  </url>
+
+  <!-- Article: Best AI Coding Tools 2026 -->
+  <url>
+    <loc>https://yourdomain.com/article.html?slug=best-coding-ai-tools-2026</loc>
+    <lastmod>2026-06-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&amp;q=80</image:loc>
+      <image:title>Best AI Coding Tools in 2026: GitHub Copilot vs Cursor vs Claude Code</image:title>
+    </image:image>
+  </url>
+
+  <!-- Article: How to Self-Host an LLM -->
+  <url>
+    <loc>https://yourdomain.com/article.html?slug=how-to-self-host-llm-beginners-guide</loc>
+    <lastmod>2026-06-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&amp;q=80</image:loc>
+      <image:title>How to Self-Host an LLM: Complete Beginner's Guide for 2026</image:title>
+    </image:image>
+  </url>
+
+  <!-- ADD NEW ARTICLES ABOVE THIS LINE -->
+
+</urlset>
